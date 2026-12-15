@@ -1,14 +1,14 @@
 /**
- * Configuracion tecnica del sitio (no editable desde el CMS a proposito:
- * son datos de infraestructura, no de contenido).
+ * Configuracion tecnica del sitio BAPOR Servicios Portatiles.
  */
 export const SITE = {
-  url: "https://tudominio.com",
+  url: "https://www.bapor.com.mx",
   locale: "es-MX",
-  defaultTitle: "Nombre del producto",
-  titleTemplate: "%s | Nombre del producto",
+  defaultTitle: "BAPOR Servicios Portátiles | Baños Portátiles, Oficinas Móviles y Desazolves en Aguascalientes",
+  titleTemplate: "%s | BAPOR Servicios Portátiles",
   defaultDescription:
-    "Plantilla base de landing page con Astro, Tailwind CSS, daisyUI, React y TinaCMS.",
-  defaultOgImage: "/images/og-default.jpg",
-  twitter: "@tuusuario",
+    "Soluciones integrales en renta de baños portátiles, remolques sanitarios VIP, oficinas móviles, lavamanos, holding tanks, desazolves y pipas de agua en Aguascalientes y la región.",
+  keywords:
+    "baños portátiles Aguascalientes, renta de sanitarios portátiles, remolques sanitarios VIP, oficinas móviles Aguascalientes, lavamanos portátiles, holding tanks, desazolves, pipas de agua 10000 litros, BAPOR Servicios Portátiles",
+  defaultOgImage: "/images/og-bapor.webp",
 } as const;

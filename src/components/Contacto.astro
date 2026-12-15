@@ -1,5 +1,6 @@
 ---
 import SectionHeader from "./SectionHeader.astro";
+import { buildWhatsAppUrl } from "../lib/whatsapp";
 
 interface Props {
   contacto: any;
@@ -7,23 +8,44 @@ interface Props {
 const { contacto } = Astro.props;
 const form = contacto?.form ?? {};
 
-// Datos estructurados del negocio: le dan a Google el telefono, la direccion y el horario (para SEO).
-const jsonLd = {
+const jsonLd: Record<string, unknown> = {
   "@context": "https://schema.org",
   "@type": "LocalBusiness",
-  name: contacto?.title,
+  name: "BAPOR Servicios Portátiles",
+  url: "https://www.bapor.com.mx",
   email: contacto?.email,
   telephone: contacto?.phone,
-  address: { "@type": "PostalAddress", streetAddress: contacto?.address },
-  openingHours: (contacto?.schedule ?? []).map((s: any) => `${s.days} ${s.hours}`),
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: "Carretera Aguascalientes-San Luis Potosí Km 3.5, Norias del Paso Hondo",
+    addressLocality: "Aguascalientes",
+    addressRegion: "Ags.",
+    postalCode: "20384",
+    addressCountry: "MX",
+  },
+  areaServed: "Aguascalientes y la región",
 };
+
+if (contacto?.schedule?.length) {
+  jsonLd.openingHours = contacto.schedule.map((s: any) => `${s.days} ${s.hours}`);
+}
+
+const serviceOptions = [
+  "Servicios Sanitarios Portátiles",
+  "Remolques Sanitarios VIP",
+  "Lavamanos Portátil",
+  "Oficinas Móviles",
+  "Holding Tanks (Aguas Residuales)",
+  "Instalaciones para Baño de Oficinas Móviles",
+  "Pipas de Agua Potable y Tratada (10,000 L)",
+  "Otro / Paquete integral",
+];
 ---
 
 <section id="contacto" class="scroll-mt-20" aria-labelledby="contacto-title">
-  <div class="mx-auto grid max-w-6xl gap-12 px-4 py-20 lg:grid-cols-[.9fr_1.1fr]">
-    
+  <div class="mx-auto grid max-w-6xl gap-10 px-4 py-14 sm:px-6 sm:py-16 lg:grid-cols-[.95fr_1.05fr] lg:gap-12 lg:py-20">
     <!-- Columna Izquierda: Info de contacto y Mapa -->
-    <div class="flex flex-col">
+    <div class="flex flex-col" data-reveal>
       <SectionHeader
         id="contacto-title"
         eyebrow={contacto?.eyebrow}
@@ -31,37 +53,113 @@ const jsonLd = {
         subtitle={contacto?.subtitle}
       />
 
-      <address class="mt-10 not-italic">
+      <address class="mt-9 not-italic">
         <dl class="space-y-5 text-sm">
-          <div>
-            <dt class="eyebrow mb-1">Correo</dt>
-            <dd><a class="link link-hover font-medium" href={`mailto:${contacto?.email}`}>{contacto?.email}</a></dd>
-          </div>
+          {contacto?.address && (
+            <div>
+              <dt class="eyebrow mb-1">Dirección</dt>
+              <dd class="leading-relaxed font-medium text-base-content/90">
+                {contacto.address}
+              </dd>
+            </div>
+          )}
 
-          <div>
-            <dt class="eyebrow mb-1">Teléfono</dt>
-            <dd class="flex flex-wrap items-center gap-3">
-              <a class="link link-hover font-medium" href={`tel:${(contacto?.phone ?? "").replace(/\s/g, "")}`}>
-                {contacto?.phone}
-              </a>
-              {contacto?.whatsapp && (
+          {contacto?.phone && (
+            <div>
+              <dt class="eyebrow mb-1">Teléfono de oficina</dt>
+              <dd>
                 <a
-                  class="badge badge-success badge-sm"
-                  href={`https://wa.me/${contacto.whatsapp}`}
-                  rel="noopener noreferrer"
-                  target="_blank"
+                  class="link link-hover text-base font-semibold text-primary"
+                  href={`tel:${(contacto.phone ?? "").replace(/[^\d+]/g, "")}`}
                 >
-                  WhatsApp
+                  {contacto.phone}
                 </a>
-              )}
-            </dd>
-          </div>
+              </dd>
+            </div>
+          )}
+
+          {(contacto?.mobile || contacto?.whatsapp) && (
+            <div>
+              <dt class="eyebrow mb-1.5">Teléfonos celulares y WhatsApp</dt>
+              <dd class="flex flex-col gap-2.5">
+                <div class="flex flex-wrap items-center gap-2.5">
+                  <a
+                    class="link link-hover font-semibold"
+                    href={`tel:+52${(contacto?.mobile ?? "4492012491").replace(/\D/g, "")}`}
+                  >
+                    {contacto?.mobile ?? "449 201 24 91"}
+                  </a>
+                  {contacto?.whatsapp && (
+                    <a
+                      class="badge badge-success min-h-7 gap-1 px-3 py-1 text-xs font-semibold text-white"
+                      href={buildWhatsAppUrl(
+                        contacto.whatsapp,
+                        "Hola BAPOR, me gustaría solicitar una cotización."
+                      )}
+                      rel="noopener noreferrer"
+                      target="_blank"
+                    >
+                      WhatsApp
+                    </a>
+                  )}
+                </div>
+
+                {contacto?.secondaryMobile && (
+                  <div class="flex flex-wrap items-center gap-2.5">
+                    <a
+                      class="link link-hover font-semibold"
+                      href={`tel:+52${contacto.secondaryMobile.replace(/\D/g, "")}`}
+                    >
+                      {contacto.secondaryMobile}
+                    </a>
+                    {contacto?.secondaryWhatsapp && (
+                      <a
+                        class="badge badge-success min-h-7 gap-1 px-3 py-1 text-xs font-semibold text-white"
+                        href={buildWhatsAppUrl(
+                          contacto.secondaryWhatsapp,
+                          "Hola BAPOR, me gustaría solicitar una cotización."
+                        )}
+                        rel="noopener noreferrer"
+                        target="_blank"
+                      >
+                        WhatsApp
+                      </a>
+                    )}
+                  </div>
+                )}
+              </dd>
+            </div>
+          )}
+
+          {contacto?.email && (
+            <div>
+              <dt class="eyebrow mb-1">Correo electrónico</dt>
+              <dd>
+                <a class="link link-hover font-medium" href={`mailto:${contacto.email}`}>
+                  {contacto.email}
+                </a>
+              </dd>
+            </div>
+          )}
+
+          {!!contacto?.schedule?.length && (
+            <div>
+              <dt class="eyebrow mb-1">Horario</dt>
+              <dd class="space-y-1">
+                {contacto.schedule.map((s: any) => (
+                  <p class="text-base-content/80">
+                    <span class="font-medium text-base-content">{s.days}:</span> {s.hours}
+                  </p>
+                ))}
+              </dd>
+            </div>
+          )}
         </dl>
       </address>
 
-      <!-- Contenedor del Mapa de Google -->
+      <!-- Mapa de ubicacion -->
       {contacto?.mapsUrl && (
-        <div class="mt-8 h-64 w-full overflow-hidden rounded-box border border-base-300 sm:h-72">
+        <div class="mt-8 h-64 w-full overflow-hidden rounded-box border border-base-300 shadow-sm sm:h-72">
           <iframe
             src={contacto.mapsUrl}
             width="100%"
@@ -70,46 +168,211 @@ const jsonLd = {
             allowfullscreen=""
             loading="lazy"
             referrerpolicy="no-referrer-when-downgrade"
-            title="Mapa de ubicación"
+            title="Ubicación de BAPOR Servicios Portátiles en Aguascalientes"
           ></iframe>
         </div>
       )}
     </div>
 
-    <!-- Columna Derecha: Formulario -->
-    <div class="self-center rounded-box border border-base-300 bg-base-200/60 p-6 sm:p-8">
-      <form method="POST" action={form.action} class="space-y-4">
+    <!-- Columna Derecha: Formulario de cotizacion -->
+    <div
+      data-reveal="scale"
+      data-reveal-delay="2"
+      class="self-start rounded-box border border-base-300 bg-base-200/70 p-6 shadow-sm sm:p-8 lg:mt-4"
+    >
+      <div class="mb-6 border-b border-base-300 pb-4">
+        <p class="eyebrow">Cotización rápida</p>
+        <h3 class="mt-1 text-xl font-bold">Cuéntanos qué necesita tu proyecto</h3>
+      </div>
+
+      <form
+        method="POST"
+        action={form.action}
+        data-quote-form
+        data-whatsapp={contacto?.whatsapp ?? ""}
+        class="space-y-4"
+      >
         <div class="grid gap-4 sm:grid-cols-2">
           <div class="form-control">
             <label class="label pb-1" for="nombre">
-              <span class="label-text">{form.nameLabel ?? "Nombre"}</span>
+              <span class="label-text font-medium">{form.nameLabel ?? "Nombre completo"}</span>
             </label>
-            <input id="nombre" name="nombre" type="text" required autocomplete="name" class="input input-bordered w-full" />
+            <input
+              id="nombre"
+              name="nombre"
+              type="text"
+              required
+              autocomplete="name"
+              placeholder="Tu nombre o empresa"
+              class="input input-bordered w-full bg-base-100"
+            />
           </div>
 
           <div class="form-control">
             <label class="label pb-1" for="correo">
-              <span class="label-text">{form.emailLabel ?? "Correo"}</span>
+              <span class="label-text font-medium">{form.emailLabel ?? "Correo electrónico"}</span>
             </label>
-            <input id="correo" name="correo" type="email" required autocomplete="email" class="input input-bordered w-full" />
+            <input
+              id="correo"
+              name="correo"
+              type="email"
+              required
+              autocomplete="email"
+              placeholder="correo@empresa.com"
+              class="input input-bordered w-full bg-base-100"
+            />
+          </div>
+        </div>
+
+        <div class="grid gap-4 sm:grid-cols-2">
+          <div class="form-control">
+            <label class="label pb-1" for="telefono">
+              <span class="label-text font-medium">Teléfono / WhatsApp</span>
+            </label>
+            <input
+              id="telefono"
+              name="telefono"
+              type="tel"
+              autocomplete="tel"
+              placeholder="449 000 0000"
+              class="input input-bordered w-full bg-base-100"
+            />
+          </div>
+
+          <div class="form-control">
+            <label class="label pb-1" for="servicio">
+              <span class="label-text font-medium">Servicio de interés</span>
+            </label>
+            <select id="servicio" name="servicio" class="select select-bordered w-full bg-base-100">
+              {serviceOptions.map((opt) => (
+                <option value={opt}>{opt}</option>
+              ))}
+            </select>
           </div>
         </div>
 
         <div class="form-control">
           <label class="label pb-1" for="mensaje">
-            <span class="label-text">{form.messageLabel ?? "Mensaje"}</span>
+            <span class="label-text font-medium">{form.messageLabel ?? "Detalles de tu solicitud"}</span>
           </label>
-          <textarea id="mensaje" name="mensaje" rows="5" required class="textarea textarea-bordered w-full"></textarea>
+          <textarea
+            id="mensaje"
+            name="mensaje"
+            rows="4"
+            required
+            placeholder="Indica cantidad estimada de unidades, ubicación y fechas requeridas..."
+            class="textarea textarea-bordered w-full bg-base-100"
+          ></textarea>
         </div>
 
-        <button type="submit" class="btn btn-primary w-full sm:w-auto">
-          {form.submitLabel ?? "Enviar mensaje"}
-        </button>
+        <div class="flex flex-wrap items-center gap-3 pt-1">
+          <button type="submit" class="btn btn-primary w-full font-semibold sm:w-auto">
+            {form.submitLabel ?? "Enviar solicitud"}
+          </button>
 
-        {form.privacyNote && <p class="text-xs opacity-60">{form.privacyNote}</p>}
+          {contacto?.whatsapp && (
+            <button
+              type="button"
+              data-whatsapp-quote-btn
+              class="btn btn-outline btn-primary w-full font-semibold sm:w-auto"
+            >
+              Cotizar por WhatsApp
+            </button>
+          )}
+        </div>
+
+        {form.privacyNote && (
+          <p class="text-xs text-base-content/60">
+            {form.privacyNote}{" "}
+            <a href="/privacidad" class="link link-hover font-medium text-primary">
+              Consulta nuestro Aviso de privacidad
+            </a>.
+          </p>
+        )}
       </form>
     </div>
   </div>
 </section>
 
 <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} is:inline />
+
+<script>
+  import { buildContactQuoteUrl } from "../lib/whatsapp";
+
+  const quoteForm = document.querySelector<HTMLFormElement>("[data-quote-form]");
+  const whatsappBtn = quoteForm?.querySelector<HTMLButtonElement>("[data-whatsapp-quote-btn]");
+
+  function validateAndRedirectToWhatsApp(form: HTMLFormElement) {
+    const nombreInput = form.elements.namedItem("nombre") as HTMLInputElement | null;
+    const correoInput = form.elements.namedItem("correo") as HTMLInputElement | null;
+    const telefonoInput = form.elements.namedItem("telefono") as HTMLInputElement | null;
+    const servicioInput = form.elements.namedItem("servicio") as HTMLSelectElement | null;
+    const mensajeInput = form.elements.namedItem("mensaje") as HTMLTextAreaElement | null;
+
+    // Limpia mensajes personalizados previos antes de validar
+    [nombreInput, correoInput, telefonoInput, mensajeInput].forEach((el) =>
+      el?.setCustomValidity("")
+    );
+
+    if (nombreInput && !nombreInput.value.trim()) {
+      nombreInput.setCustomValidity("Por favor ingresa tu nombre o empresa.");
+    }
+
+    if (correoInput) {
+      const email = correoInput.value.trim();
+      const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      if (!email) {
+        correoInput.setCustomValidity("Por favor ingresa tu correo electrónico.");
+      } else if (!emailPattern.test(email)) {
+        correoInput.setCustomValidity("Ingresa un correo electrónico con formato válido.");
+      }
+    }
+
+    if (telefonoInput && telefonoInput.value.trim()) {
+      const digits = telefonoInput.value.replace(/\D/g, "");
+      if (digits.length < 7) {
+        telefonoInput.setCustomValidity("Ingresa un número telefónico válido (al menos 7 dígitos).");
+      }
+    }
+
+    if (mensajeInput && !mensajeInput.value.trim()) {
+      mensajeInput.setCustomValidity("Por favor describe brevemente tu solicitud.");
+    }
+
+    if (!form.reportValidity()) {
+      return;
+    }
+
+    const url = buildContactQuoteUrl(form.dataset.whatsapp, {
+      nombre: nombreInput?.value ?? "",
+      correo: correoInput?.value ?? "",
+      telefono: telefonoInput?.value ?? "",
+      servicio: servicioInput?.value ?? "",
+      mensaje: mensajeInput?.value ?? "",
+    });
+
+    const opened = window.open(url, "_blank", "noopener,noreferrer");
+    if (!opened) {
+      window.location.href = url;
+    }
+  }
+
+  if (quoteForm) {
+    // Limpiar mensajes personalizados en cuanto el usuario edita el campo
+    quoteForm.addEventListener("input", (event) => {
+      const target = event.target as HTMLInputElement | HTMLTextAreaElement | null;
+      if (target && typeof target.setCustomValidity === "function") {
+        target.setCustomValidity("");
+      }
+    });
+
+    quoteForm.addEventListener("submit", (event) => {
+      event.preventDefault();
+      validateAndRedirectToWhatsApp(quoteForm);
+    });
+
+    whatsappBtn?.addEventListener("click", () => {
+      validateAndRedirectToWhatsApp(quoteForm);
+    });
+  }
+</script>

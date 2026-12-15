@@ -1,10 +1,6 @@
 /**
- * Componente estilo ReactBits: texto con barrido de brillo.
- * Se usa como isla (`client:load`) porque respeta prefers-reduced-motion en runtime.
- *
- * Para meter componentes reales de ReactBits:
- *   npx jsrepo add https://reactbits.dev/ts/tailwind/TextAnimations/BlurText
- * y guardalos en esta misma carpeta.
+ * Texto destacado con sutil barrido de color corporativo BAPOR.
+ * Respeta prefers-reduced-motion en runtime.
  */
 import { useEffect, useState } from "react";
 
@@ -14,7 +10,7 @@ type Props = {
   className?: string;
 };
 
-export default function ShinyText({ text, speed = 4, className = "" }: Props) {
+export default function ShinyText({ text, speed = 6, className = "" }: Props) {
   const [reduced, setReduced] = useState(false);
 
   useEffect(() => {
@@ -25,14 +21,14 @@ export default function ShinyText({ text, speed = 4, className = "" }: Props) {
     return () => mq.removeEventListener("change", onChange);
   }, []);
 
-  if (reduced) return <span className={className}>{text}</span>;
+  if (reduced) return <span className={`text-primary ${className}`}>{text}</span>;
 
   return (
     <span
       className={`bg-clip-text text-transparent ${className}`}
       style={{
         backgroundImage:
-          "linear-gradient(110deg, var(--color-primary) 35%, var(--color-accent) 50%, var(--color-primary) 65%)",
+          "linear-gradient(110deg, var(--color-primary) 28%, var(--color-accent) 50%, var(--color-primary) 72%)",
         backgroundSize: "200% auto",
         animation: `shine ${speed}s linear infinite`,
       }}

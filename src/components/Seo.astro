@@ -1,13 +1,13 @@
 ---
 /**
- * Metadatos para buscadores y redes sociales.
- * Se alimenta de la coleccion "Ajustes del sitio" -> SEO, con respaldo en src/config/site.ts.
+ * Metadatos SEO y Open Graph de BAPOR Servicios Portatiles.
  */
 import { SITE } from "../config/site";
 
 interface Props {
   title?: string;
   description?: string;
+  keywords?: string;
   image?: string;
   type?: "website" | "article";
   /** Datos estructurados extra (JSON-LD) */
@@ -17,6 +17,7 @@ interface Props {
 const {
   title = SITE.defaultTitle,
   description = SITE.defaultDescription,
+  keywords = SITE.keywords,
   image = SITE.defaultOgImage,
   type = "website",
   jsonLd,
@@ -28,29 +29,42 @@ const ogImage = new URL(image, Astro.site ?? SITE.url).toString();
 const organization = {
   "@context": "https://schema.org",
   "@type": "Organization",
-  name: SITE.defaultTitle,
+  name: "BAPOR Servicios Portátiles",
   url: SITE.url,
-  logo: new URL("/images/logo.svg", Astro.site ?? SITE.url).toString(),
+  logo: new URL("/images/logo-bapor.webp", Astro.site ?? SITE.url).toString(),
+  foundingDate: "2015",
+  slogan: "Tu necesidad es nuestra prioridad",
+  areaServed: {
+    "@type": "Place",
+    name: "Aguascalientes y la región, México",
+  },
+  sameAs: [
+    "https://www.facebook.com/share/1EmyADDmd2",
+    "https://www.instagram.com/bapor_service/",
+  ],
 };
 ---
 
 <title>{title}</title>
 <meta name="description" content={description} />
+{keywords && <meta name="keywords" content={keywords} />}
 <link rel="canonical" href={canonical} />
 <meta name="robots" content="index, follow" />
 
 <!-- Open Graph -->
 <meta property="og:type" content={type} />
-<meta property="og:site_name" content={SITE.defaultTitle} />
+<meta property="og:site_name" content="BAPOR Servicios Portátiles" />
 <meta property="og:locale" content={SITE.locale.replace("-", "_")} />
 <meta property="og:title" content={title} />
 <meta property="og:description" content={description} />
 <meta property="og:url" content={canonical} />
 <meta property="og:image" content={ogImage} />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="BAPOR Servicios Portátiles — Baños portátiles, oficinas móviles y desazolves" />
 
 <!-- Twitter / X -->
 <meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:site" content={SITE.twitter} />
 <meta name="twitter:title" content={title} />
 <meta name="twitter:description" content={description} />
 <meta name="twitter:image" content={ogImage} />

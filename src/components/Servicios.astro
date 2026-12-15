@@ -1,8 +1,6 @@
 ---
 /**
- * Apartado dinamico conectado a TinaCMS.
- * Se renderiza en el servidor como HTML plano (0 KB de JS para el visitante).
- * Al guardar desde /admin, Tina escribe el archivo y el dev server recarga.
+ * Apartado dinamico de Servicios conectado a TinaCMS.
  */
 import SectionHeader from "./SectionHeader.astro";
 import ServiciosGrid from "./react/ServiciosGrid";
@@ -10,21 +8,28 @@ import type { Servicio } from "../lib/content";
 
 interface Props {
   items: Servicio[];
+  whatsapp?: string;
 }
-const { items } = Astro.props;
+const { items, whatsapp } = Astro.props;
 ---
 
 <section id="servicios" class="scroll-mt-20 border-b border-base-300" aria-labelledby="servicios-title">
-  <div class="mx-auto max-w-6xl px-4 py-20">
-    <SectionHeader
-      id="servicios-title"
-      eyebrow="Que hacemos"
-      title="Servicios"
-      subtitle=""
-    /> 
-
-    <div class="mt-12" >
-      <ServiciosGrid items={items}  />
+  <div class="mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-16 lg:py-20">
+    <div data-reveal>
+      <SectionHeader
+        id="servicios-title"
+        eyebrow="Catálogo integral"
+        title="Nuestros servicios"
+        subtitle="Renta y operación de equipos sanitarios, oficinas móviles, desazolves y suministro de agua, adaptados a tu obra, industria o evento."
+      />
     </div>
+
+    <div class="mt-12">
+      <ServiciosGrid items={items} whatsapp={whatsapp} />
+    </div>
+
+    <p data-reveal class="mt-8 rounded-box border border-base-300 bg-base-200/70 px-5 py-3.5 text-xs leading-relaxed text-base-content/70 sm:text-sm">
+      <strong class="font-semibold text-base-content">Nota de operación:</strong> La frecuencia y cantidad de servicios es variable, adaptándose a la zona geográfica y a los requerimientos específicos de cada solicitud.
+    </p>
   </div>
 </section>

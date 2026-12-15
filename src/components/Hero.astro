@@ -8,64 +8,91 @@ interface Props {
 const { hero } = Astro.props;
 ---
 
-<section class="relative overflow-hidden border-b border-base-300" aria-labelledby="hero-title">
-  <!-- Trama diagonal de fondo: el detalle visual firma de la plantilla -->
-  <div class="rule-diagonal pointer-events-none absolute inset-0 opacity-40" aria-hidden="true"></div>
+<section class="bapor-waves relative overflow-hidden border-b border-base-300" aria-labelledby="hero-title">
+  <!-- Ondas sutiles inspiradas en el lenguaje visual de BAPOR -->
+  <svg
+    class="pointer-events-none absolute inset-x-0 bottom-0 h-32 w-full opacity-[0.06] text-primary"
+    viewBox="0 0 1440 200"
+    preserveAspectRatio="none"
+    aria-hidden="true"
+  >
+    <path
+      fill="currentColor"
+      d="M0,128 C280,185 560,40 900,96 C1160,138 1320,90 1440,64 L1440,200 L0,200 Z"
+    />
+  </svg>
 
-  <div class="relative mx-auto grid max-w-6xl items-center gap-12 px-4 py-20 lg:grid-cols-[1.05fr_.95fr] lg:py-28">
+  <div class="relative mx-auto grid max-w-6xl items-center gap-10 px-4 py-12 sm:px-6 sm:py-16 lg:grid-cols-[1.06fr_.94fr] lg:gap-12 lg:py-24">
     <div>
-      {hero?.eyebrow && <p class="eyebrow mb-5">{hero.eyebrow}</p>}
+      {hero?.eyebrow && (
+        <p class="hero-enter eyebrow mb-4 inline-flex items-start gap-2.5 leading-snug sm:mb-5 sm:items-center">
+          <span class="mt-1.5 inline-block h-1.5 w-6 shrink-0 rounded-full bg-accent sm:mt-0" aria-hidden="true"></span>
+          <span>{hero.eyebrow}</span>
+        </p>
+      )}
 
-      <h1 id="hero-title" class="text-[length:var(--text-hero)] leading-[0.95] font-semibold text-balance">
+      <h1 id="hero-title" class="hero-enter hero-delay-1 text-[length:var(--text-hero)] leading-[1.02] font-extrabold text-balance">
         {hero?.titleLead}{" "}
         <ShinyText client:load text={hero?.titleHighlight ?? ""} />
       </h1>
- 
+
       {hero?.subtitle && (
-        <p class="mt-6 max-w-xl text-lg opacity-70 text-pretty">{hero.subtitle}</p>
+        <p class="hero-enter hero-delay-2 mt-6 max-w-xl text-base leading-relaxed text-base-content/75 text-pretty sm:text-lg">
+          {hero.subtitle}
+        </p>
       )}
 
-      <div class="mt-9 flex flex-wrap gap-3">
-        <a href={hero?.primaryHref ?? "#contacto"} class="btn btn-primary">
-          {hero?.primaryLabel ?? "Empezar"}
+      <div class="hero-enter hero-delay-3 mt-8 flex flex-col gap-3 sm:mt-9 sm:flex-row sm:flex-wrap sm:items-center">
+        <a href={hero?.primaryHref ?? "#contacto"} class="btn btn-primary min-h-11 w-full px-6 font-semibold shadow-sm sm:w-auto">
+          {hero?.primaryLabel ?? "Solicitar cotización"}
         </a>
-        <a href={hero?.secondaryHref ?? "#servicios"} class="btn btn-ghost">
-          {hero?.secondaryLabel ?? "Conocer mas"}
+        <a href={hero?.secondaryHref ?? "#servicios"} class="btn btn-outline btn-primary min-h-11 w-full px-6 font-semibold sm:w-auto">
+          {hero?.secondaryLabel ?? "Ver servicios"}
         </a>
       </div>
 
       {!!hero?.stats?.length && (
-        <dl class="mt-14 grid grid-cols-3 gap-6 border-t border-base-300 pt-8">
+        <dl class="hero-enter hero-delay-4 mt-10 grid grid-cols-3 gap-3 border-t border-base-300 pt-6 sm:mt-12 sm:gap-8 sm:pt-7">
           {hero.stats.map((stat: any) => (
-            <div>
+            <div class="min-w-0">
               <dt class="sr-only">{stat.label}</dt>
-              <dd class="font-display text-3xl font-semibold tabular-nums">
+              <dd class="font-display text-xl font-extrabold whitespace-nowrap text-primary tabular-nums sm:text-3xl">
                 <CountUp client:visible value={stat.value ?? 0} suffix={stat.suffix ?? ""} />
               </dd>
-              <p class="mt-1 text-xs opacity-60">{stat.label}</p>
+              <p class="mt-1 text-[11px] leading-snug text-base-content/65 sm:text-xs">{stat.label}</p>
             </div>
           ))}
         </dl>
       )}
     </div>
 
-    <div class="relative">
-      <div class="overflow-hidden rounded-box border border-base-300 bg-base-200 shadow-xl">
+    <div class="hero-enter-media relative">
+      <!-- Marco principal de fotografia oficial BAPOR -->
+      <div class="group overflow-hidden rounded-box border border-base-300 bg-base-200 shadow-2xl shadow-primary/10">
         {hero?.image ? (
           <img
             src={hero.image}
-            alt="Vista del panel principal de la plataforma"
-            width={1200}
-            height={900}
+            alt={hero?.imageAlt ?? "Remolque sanitario VIP de BAPOR Servicios Portátiles en Aguascalientes"}
+            width={1280}
+            height={960}
             fetchpriority="high"
             decoding="async"
-            class="aspect-4/3 w-full object-cover"
+            class="motion-media aspect-4/3 w-full object-cover object-center"
           />
         ) : (
           <div class="grid aspect-4/3 place-items-center text-sm opacity-50">
             Sube una imagen desde /admin
           </div>
         )}
+      </div>
+
+      <!-- Insignia flotante con el lema oficial -->
+      <div class="mt-4 flex items-center justify-between gap-3 rounded-box border border-base-300 bg-base-100/95 px-4 py-3 text-xs shadow-sm backdrop-blur sm:text-sm">
+        <span class="flex items-center gap-2 font-semibold text-base-content">
+          <span class="size-2 shrink-0 rounded-full bg-accent" aria-hidden="true"></span>
+          “Tu necesidad es nuestra prioridad”
+        </span>
+        <span class="shrink-0 font-mono text-[11px] font-medium text-primary">Desde 2015</span>
       </div>
     </div>
   </div>

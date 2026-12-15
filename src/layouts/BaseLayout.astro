@@ -1,67 +1,67 @@
 ---
 /**
- * Layout base: <head>, tipografia, script anti-FOUC del tema, navbar y footer.
+ * Layout base de BAPOR Servicios Portatiles (tema claro permanente):
+ * <head>, tipografia oficial Metropolis, navbar, footer y observador de scroll reveal.
  */
 import "../styles/global.css";
-
-// TIPOGRAFIA: estas tres importaciones cargan las fuentes variables desde node_modules.
-// Si cambias la familia en global.css (--font-sans / --font-display), cambia tambien
-// el paquete que importas aqui. Ver la guia del README.
-import "@fontsource-variable/inter";
-import "@fontsource-variable/bricolage-grotesque";
 import "@fontsource-variable/jetbrains-mono";
 
 import Seo from "../components/Seo.astro";
 import Navbar from "../components/Navbar.astro";
 import Footer from "../components/Footer.astro";
-import { THEMES, DEFAULT_THEME, THEME_STORAGE_KEY } from "../config/themes";
 import { SITE } from "../config/site";
 
 interface Props {
   title?: string;
   description?: string;
+  keywords?: string;
   image?: string;
   site: any;
 }
 
-const { title, description, image, site } = Astro.props;
-
-const themeValues = THEMES.map((t) => t.value);
+const { title, description, keywords, image, site } = Astro.props;
 ---
 
 <!doctype html>
-<html lang={SITE.locale.split("-")[0]} data-theme={DEFAULT_THEME}>
+<html lang={SITE.locale.split("-")[0]} data-theme="bapor">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#2E3E8C" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/images/bapor-icon.png" />
     <link rel="sitemap" href="/sitemap-index.xml" />
 
-    <!--
-      ANTI-FOUC: se ejecuta antes de pintar, por eso va lo mas arriba posible
-      y con `is:inline` (Astro no lo empaqueta ni lo difiere).
-      `define:vars` inyecta la lista de temas para no duplicarla a mano.
-    -->
-    <script is:inline define:vars={{ themeValues, DEFAULT_THEME, THEME_STORAGE_KEY }}>
-      (function () {
-        try {
-          var saved = localStorage.getItem(THEME_STORAGE_KEY);
-          var theme = themeValues.indexOf(saved) !== -1 ? saved : DEFAULT_THEME;
-          document.documentElement.setAttribute("data-theme", theme);
-        } catch (e) {
-          document.documentElement.setAttribute("data-theme", DEFAULT_THEME);
-        }
-      })();
+    <!-- Precarga de pesos principales de la tipografia oficial Metropolis -->
+    <link
+      rel="preload"
+      href="/fonts/Metropolis-Regular.otf"
+      as="font"
+      type="font/otf"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="/fonts/Metropolis-Bold.otf"
+      as="font"
+      type="font/otf"
+      crossorigin
+    />
+
+    <!-- Activa animaciones progresivas solo cuando JS esta disponible -->
+    <script is:inline>
+      document.documentElement.classList.add("motion-ready");
     </script>
 
     <Seo
       title={title ?? site?.seo?.title}
       description={description ?? site?.seo?.description}
+      keywords={keywords ?? site?.seo?.keywords}
       image={image ?? site?.seo?.ogImage}
     />
   </head>
 
-  <body class="min-h-screen bg-base-100 text-base-content antialiased">
+  <body class="min-h-screen bg-base-100 text-base-content antialiased selection:bg-primary selection:text-primary-content">
     <a
       href="#contenido"
       class="btn btn-primary btn-sm sr-only focus:not-sr-only focus:absolute focus:top-3 focus:left-3 focus:z-50"
@@ -76,5 +76,38 @@ const themeValues = THEMES.map((t) => t.value);
     </main>
 
     <Footer site={site} />
+
+    <!-- Scroll reveal progresivo: se dispara una sola vez y respeta prefers-reduced-motion -->
+    <script is:inline>
+      (function () {
+        var nodes = document.querySelectorAll("[data-reveal]");
+        if (!nodes.length) return;
+
+        if (
+          typeof IntersectionObserver === "undefined" ||
+          window.matchMedia("(prefers-reduced-motion: reduce)").matches
+        ) {
+          nodes.forEach(function (el) {
+            el.setAttribute("data-visible", "true");
+          });
+          return;
+        }
+
+        var observer = new IntersectionObserver(
+          function (entries) {
+            entries.forEach(function (entry) {
+              if (!entry.isIntersecting) return;
+              entry.target.setAttribute("data-visible", "true");
+              observer.unobserve(entry.target);
+            });
+          },
+          { threshold: 0.12, rootMargin: "0px 0px -40px 0px" }
+        );
+
+        nodes.forEach(function (el) {
+          observer.observe(el);
+        });
+      })();
+    </script>
   </body>
 </html>

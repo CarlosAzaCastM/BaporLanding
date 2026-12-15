@@ -9,11 +9,10 @@ import tailwindcss from "@tailwindcss/vite";
 import tinaDirective from "@tinacms/astro/integration";
 
 export default defineConfig({
-  // Cámbialo por tu dominio real: alimenta el sitemap y las URLs canónicas del SEO.
-  site: "https://tudominio.com",
+  // Dominio oficial de BAPOR: alimenta el sitemap y las URLs canónicas del SEO.
+  site: "https://www.bapor.com.mx",
 
   // "static" es lo que TinaCloud espera por defecto (todo el contenido se resuelve en build).
-  // Si necesitas SSR, cambia a "server" y añade el adaptador (@astrojs/cloudflare, node, etc.).
   output: "static",
 
   integrations: [react(), sitemap(), tinaDirective(), icon()],

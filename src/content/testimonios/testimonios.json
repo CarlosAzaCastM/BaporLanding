@@ -1,24 +1,43 @@
 {
-  "eyebrow": "Quien ya lo usa",
-  "title": "Resultados que hablan",
+  "eyebrow": "Trayectoria comprobada",
+  "title": "Referencias comerciales",
+  "subtitle": "Agradecemos la confianza de las empresas líderes del sector que han respaldado nuestra trayectoria mediante el arrendamiento y la operación exitosa de nuestros equipos a gran escala.",
   "items": [
     {
-      "quote": "Pasamos de depender de recomendaciones a recibir prospectos calificados cada semana. Hoy nuestro equipo comercial trabaja con oportunidades reales.",
-      "author": "Claudia Gutierrez",
-      "role": "Directora Comercial, Grupo Nova",
-      "avatar": "/images/avatar-3.webp"
+      "author": "COCONAL",
+      "logo": "/images/clientes/coconal-logo-color.svg",
+      "role": "60 unidades",
+      "quote": "60 unidades entregadas y operadas en proyecto a gran escala."
     },
     {
-      "quote": "Renovaron nuestra identidad y la comunicación de la marca. Ahora nuestros clientes entienden claramente lo que ofrecemos.",
-      "author": "Mariana López",
-      "role": "CEO, Innovatec",
-      "avatar": "/images/avatar-2.webp"
+      "author": "ICA",
+      "logo": "/images/clientes/ica.svg",
+      "role": "50 unidades",
+      "quote": "50 unidades entregadas y operadas en proyecto de infraestructura."
     },
     {
-      "quote": "Las campañas digitales comenzaron a generar resultados desde el primer mes. Pudimos medir cada peso invertido y optimizar nuestro presupuesto.",
-      "author": "Carlos Castañeda",
-      "role": "Gerente de Marketing, Alimentos Selectos",
-      "avatar": "/images/avatar-1.webp"
+      "author": "SACYR",
+      "logo": "/images/clientes/sacyr.svg",
+      "role": "30 unidades",
+      "quote": "30 unidades entregadas y operadas en proyecto de construcción."
+    },
+    {
+      "author": "VISE S.A. DE C.V.",
+      "logo": "/images/clientes/vise.png",
+      "role": "20 unidades",
+      "quote": "20 unidades entregadas y operadas en proyecto."
+    },
+    {
+      "author": "MAZAL",
+      "logo": "",
+      "role": "15 unidades",
+      "quote": "15 unidades entregadas y operadas en proyecto."
+    },
+    {
+      "author": "CONSTRUCTORA ALMOZA",
+      "logo": "/images/clientes/almoza.png",
+      "role": "10 unidades",
+      "quote": "10 unidades entregadas y operadas en proyecto."
     }
   ]
 }

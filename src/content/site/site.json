@@ -1,21 +1,21 @@
 {
   "brand": {
-    "name": "IMAGO",
-    "logo": "/images/logo.webp",
-    "tagline": "Marketing"
+    "name": "BAPOR",
+    "logo": "/images/logo-bapor.webp",
+    "tagline": "Tu necesidad es nuestra prioridad"
   },
   "nav": [
     {
-      "label": "Beneficios",
-      "href": "#beneficios"
+      "label": "Nosotros",
+      "href": "#nosotros"
     },
     {
       "label": "Servicios",
       "href": "#servicios"
     },
     {
-      "label": "Clientes",
-      "href": "#testimonios"
+      "label": "Referencias",
+      "href": "#referencias"
     },
     {
       "label": "Contacto",
@@ -23,90 +23,109 @@
     }
   ],
   "cta": {
-    "label": "Agendar",
+    "label": "Cotizar ahora",
     "href": "#contacto"
   },
   "hero": {
-    "eyebrow": "Marketing",
-    "titleLead": "Menos ruido,",
-    "titleHighlight": "Más impacto",
-    "subtitle": "La nueva era de la publicidad comienza aquí. Descubre el potencial de tu marca con nosotros.",
-    "primaryLabel": "Agendaaaar",
+    "eyebrow": "BAPOR Servicios Portátiles · Aguascalientes y región",
+    "titleLead": "Soluciones integrales en",
+    "titleHighlight": "servicios portátiles",
+    "subtitle": "Renta y operación de baños portátiles, remolques sanitarios VIP, oficinas móviles, lavamanos, holding tanks, desazolves y pipas de agua. Personal calificado, entrega puntual y servicio confiable para tu obra, industria o evento.",
+    "primaryLabel": "Solicitar cotización",
     "primaryHref": "#contacto",
-    "secondaryLabel": "Ver servicios",
+    "secondaryLabel": "Explorar servicios",
     "secondaryHref": "#servicios",
-    "image": "/images/hero.webp",
+    "image": "/images/hero-bapor.webp",
+    "imageAlt": "Remolque sanitario VIP de BAPOR Servicios Portátiles instalado en Aguascalientes",
     "stats": [
       {
-        "value": 50,
+        "value": 185,
         "suffix": "+",
-        "label": "Casos de exito"
+        "label": "Unidades en proyectos de referencia"
       },
       {
-        "value": 99,
-        "suffix": "%",
-        "label": "Disponibilidad del servicio"
+        "value": 7,
+        "suffix": "",
+        "label": "Líneas de servicio integral"
+      },
+      {
+        "value": 10000,
+        "suffix": " L",
+        "label": "Capacidad por pipa de agua"
       }
     ]
   },
   "features": {
-    "eyebrow": "Por qué IMAGO",
-    "title": "Lo que resolvemos para hacer crecer tu marca",
-    "subtitle": "Cuatro soluciones que impulsan tu presencia, atraen clientes y convierten resultados en crecimiento.",
+    "eyebrow": "Quiénes somos",
+    "title": "Experiencia, compromiso familiar y calidad en cada operación",
+    "subtitle": "Desde 2015 construimos relaciones de confianza mediante unidades en excelentes condiciones, atención oportuna y un equipo altamente competente.",
     "items": [
       {
+        "icon": "lucide:briefcase",
+        "title": "Antecedentes (Desde 2015)",
+        "description": "Fundada en 2015 por el señor Fernando Castañeda Becerra, nuestra organización nació con una visión ambiciosa orientada a la mejora continua. Hoy su legado perdura a través de una estructura familiar que honra sus enseñanzas, consolidándose en el mercado por la calidad de sus unidades, la excelencia en el servicio y la calidez de su equipo."
+      },
+      {
         "icon": "lucide:target",
-        "title": "Estrategias que generan resultados",
-        "description": "Diseñamos planes de marketing alineados con tus objetivos para atraer más clientes y aumentar tus ventas."
+        "title": "Misión",
+        "description": "Proveer soluciones integrales en desazolves, oficinas móviles y baños portátiles, distinguiéndonos por la oportunidad y eficacia de nuestras operaciones. Contamos con personal altamente calificado para asegurar la calidad en el servicio, superando las expectativas de nuestros clientes y promoviendo el crecimiento mutuo."
       },
       {
-        "icon": "lucide:heart",
-        "title": "Contenido que conecta",
-        "description": "Creamos contenido para redes sociales, campañas y medios digitales que fortalece tu marca y genera interacción."
+        "icon": "lucide:award",
+        "title": "Visión",
+        "description": "Ser la empresa líder en la renta y prestación de servicios integrales en la región y sus alrededores, reconocida por ofrecer el catálogo más amplio y de mejor calidad en el mercado, consolidando un crecimiento constante bajo estándares de certificación internacional impulsados por el entusiasmo, la disciplina y la capacidad de nuestro equipo."
       },
       {
-        "icon": "lucide:bar-chart-2",
-        "title": "Campañas basadas en datos",
-        "description": "Medimos el desempeño de cada campaña para optimizar la inversión y mejorar continuamente los resultados."
-      },
-      {
-        "icon": "lucide:speech",
-        "title": "Presencia digital en crecimiento",
-        "description": "Impulsamos tu marca con estrategias de posicionamiento, publicidad digital y acciones que aumentan tu alcance."
+        "icon": "lucide:shield-check",
+        "title": "Nuestros Valores",
+        "description": "Cada entrega, mantenimiento y atención en sitio se guía por los cinco valores que fundamentan nuestra cultura de trabajo y el trato cercano con nuestros clientes:"
       }
     ]
   },
   "footer": {
-    "description": "Empresa dedicada a la mercadotecnia empresarial.",
+    "description": "Soluciones integrales en renta de baños portátiles, remolques sanitarios VIP, oficinas móviles, desazolves y suministro de agua en Aguascalientes y la región.",
     "legal": [
       {
-        "label": "Aviso de privacidad",
-        "href": "/privacidad"
+        "label": "Nosotros",
+        "href": "#nosotros"
       },
       {
-        "label": "Terminos de servicio",
-        "href": "/terminos"
+        "label": "Servicios",
+        "href": "#servicios"
+      },
+      {
+        "label": "Referencias comerciales",
+        "href": "#referencias"
+      },
+      {
+        "label": "Contacto",
+        "href": "#contacto"
       }
     ],
     "social": [
       {
-        "network": "LinkedIn",
-        "href": "https://linkedin.com"
+        "network": "Facebook",
+        "href": "https://www.facebook.com/share/1EmyADDmd2"
       },
       {
-        "network": "Instagram",
-        "href": "https://instagram.com"
+        "network": "Instagram (@bapor_service)",
+        "href": "https://www.instagram.com/bapor_service/"
       },
       {
-        "network": "GitHub",
-        "href": "https://github.com"
+        "network": "WhatsApp (449 201 24 91)",
+        "href": "https://wa.me/5214492012491"
+      },
+      {
+        "network": "WhatsApp (449 256 48 91)",
+        "href": "https://wa.me/5214492564891"
       }
     ],
-    "copyright": "Carlos Castañeda. Todos los derechos reservados."
+    "copyright": "BAPOR Servicios Portátiles. Todos los derechos reservados."
   },
   "seo": {
-    "title": "IMAGO",
-    "description": "La nueva era de la publicidad comienza aquí. Descubre el potencial de tu marca con nosotros.",
-    "ogImage": "/images/og-default.jpg"
+    "title": "BAPOR Servicios Portátiles | Baños Portátiles, Oficinas Móviles y Desazolves en Aguascalientes",
+    "description": "Renta de baños portátiles, remolques sanitarios VIP, oficinas móviles, lavamanos, holding tanks, desazolves y pipas de agua de 10,000 L en Aguascalientes y la región.",
+    "keywords": "baños portátiles Aguascalientes, renta de sanitarios portátiles, remolques sanitarios VIP, oficinas móviles Aguascalientes, lavamanos portátiles, holding tanks, desazolves, pipas de agua 10000 litros, BAPOR Servicios Portátiles",
+    "ogImage": "/images/og-bapor.webp"
   }
 }

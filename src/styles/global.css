@@ -1,122 +1,114 @@
 /* ============================================================================
    global.css  —  Tailwind CSS v4 + daisyUI 5
-   Toda la configuracion vive aqui (en v4 ya NO existe tailwind.config.mjs).
+   Identidad visual oficial de BAPOR Servicios Portátiles (tema claro permanente)
    ========================================================================= */
 
 @import "tailwindcss";
 
 /* ---------------------------------------------------------------------------
-   1) TEMAS  (los 5 que aparecen en el selector del navbar)
-   ---------------------------------------------------------------------------
-   `--default`     = tema inicial si no hay nada en localStorage
-   `--prefersdark` = tema que se usa si el SO esta en modo oscuro
+   1) TIPOGRAFIA OFICIAL: METROPOLIS (alojada localmente en /public/fonts)
+   --------------------------------------------------------------------------- */
+@font-face {
+  font-family: "Metropolis";
+  src: url("/fonts/Metropolis-Light.otf") format("opentype");
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
 
-   PARA CAMBIAR LOS 5 TEMAS: edita esta lista y el array de src/config/themes.ts.
-   Temas de daisyUI 5: light, dark, cupcake, bumblebee, emerald, corporate,
-   synthwave, retro, cyberpunk, valentine, halloween, garden, forest, aqua, lofi,
-   pastel, fantasy, wireframe, black, luxury, dracula, cmyk, autumn, business,
-   acid, lemonade, night, coffee, winter, dim, nord, sunset, caramellatte, abyss, silk.
---------------------------------------------------------------------------- */
-@plugin "daisyui" {
-  themes:
-    imago --default,
-    imago-dark --prefersdark,
-    corporate,
-    luxury,
-    emerald;
+@font-face {
+  font-family: "Metropolis";
+  src: url("/fonts/Metropolis-Regular.otf") format("opentype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Metropolis";
+  src: url("/fonts/Metropolis-RegularItalic.otf") format("opentype");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Metropolis";
+  src: url("/fonts/Metropolis-Medium.otf") format("opentype");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Metropolis";
+  src: url("/fonts/Metropolis-SemiBold.otf") format("opentype");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Metropolis";
+  src: url("/fonts/Metropolis-Bold.otf") format("opentype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Metropolis";
+  src: url("/fonts/Metropolis-ExtraBold.otf") format("opentype");
+  font-weight: 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Metropolis";
+  src: url("/fonts/Metropolis-Black.otf") format("opentype");
+  font-weight: 900;
+  font-style: normal;
+  font-display: swap;
 }
 
 /* ---------------------------------------------------------------------------
-   2) TEMA CORPORATIVO PROPIO  <- aqui metes los colores de tu marca
-   ---------------------------------------------------------------------------
-   Duplica este bloque, cambia `name`, agregalo a la lista de arriba y a
-   src/config/themes.ts. Los colores van en oklch() (daisyUI 5 lo exige);
-   convierte tu HEX en https://oklch.com.
---------------------------------------------------------------------------- */
-/* ---------------------------------------------------------------------------
-   2) TEMA CORPORATIVO: IMAGO
+   2) TEMA OFICIAL BAPOR (CLARO PERMANENTE)
    --------------------------------------------------------------------------- */
-@plugin "daisyui/theme" {
-  name: "imago";
+@plugin "daisyui" {
+  themes: bapor --default;
+}
 
+@plugin "daisyui/theme" {
+  name: "bapor";
+  default: true;
   prefersdark: false;
   color-scheme: light;
 
-  /* Fondo principal en blanco/gris clarito */
-  --color-base-100: oklch(98% 0 0); /* Blanco puro */
-  --color-base-200: oklch(96% 0.005 250); /* Gris muy claro para alternar */
-  --color-base-300: oklch(90% 0.01 250); /* Bordes y separadores */
-  --color-base-content: oklch(
-    0.225 0.146 265.82
-  ); /* Texto general: Azul Oscuro IMAGO */
+  /* Superficies limpias y luminosas con tinte frio sutil */
+  --color-base-100: oklch(100% 0 0);                 /* #FFFFFF Blanco puro */
+  --color-base-200: oklch(97.28% 0.0057 264.53);     /* #F4F6FA Gris azulado muy claro */
+  --color-base-300: oklch(91.80% 0.0146 264.50);     /* #DFE4EE Bordes y separadores */
+  --color-base-content: oklch(25.30% 0.0733 272.46); /* #171E45 Azul marino profundo */
 
-  /* Colores de Marca IMAGO */
-  --color-primary: oklch(0.9117 0.2416 129.64); /* Verde Lima IMAGO #ACFF11 */
-  --color-primary-content: oklch(
-    0.225 0.146 265.82
-  ); /* Texto azul sobre fondos verdes */
+  /* Colores de marca BAPOR */
+  --color-primary: oklch(39.75% 0.1305 270.62);      /* #2E3E8C Azul corporativo BAPOR */
+  --color-primary-content: oklch(100% 0 0);          /* #FFFFFF */
 
-  --color-secondary: oklch(0.225 0.146 265.82); /* Azul Oscuro IMAGO #03045e */
-  --color-secondary-content: oklch(
-    100% 0 0
-  ); /* Texto blanco sobre fondos azules */
+  --color-secondary: oklch(40.45% 0.1210 273.84);    /* #364089 Azul logotipo BAPOR */
+  --color-secondary-content: oklch(100% 0 0);        /* #FFFFFF */
 
-  --color-accent: oklch(35% 0.16 260);
-  --color-accent-content: oklch(100% 0 0);
+  --color-accent: oklch(53.94% 0.1958 23.70);        /* #C72531 Rojo carmesi BAPOR */
+  --color-accent-content: oklch(100% 0 0);           /* #FFFFFF */
 
-  --color-neutral: oklch(
-    0.225 0.146 265.82
-  ); /* Tono neutral basado en el azul oscuro */
-  --color-neutral-content: oklch(100% 0 0);
+  --color-neutral: oklch(28.77% 0.0803 272.63);      /* #1E2652 Marino institucional */
+  --color-neutral-content: oklch(98% 0.003 265);
 
-  /* Estados */
-  --color-info: oklch(68% 0.13 235);
-  --color-success: oklch(70% 0.14 155);
-  --color-warning: oklch(80% 0.15 85);
-  --color-error: oklch(62% 0.2 27);
-
-  --radius-selector: 0.5rem;
-  --radius-field: 0.5rem;
-  --radius-box: 1rem;
-  --border: 1px;
-  --depth: 0;
-  --noise: 0;
-}
-
-@plugin "daisyui/theme" {
-  name: "imago-dark";
-  default: true;
-  prefersdark: true;
-  color-scheme: dark;
-
-  /* Fondo principal oscuro */
-  --color-base-100: oklch(12% 0.01 260); /* Negro / Gris muy oscuro */
-  --color-base-200: oklch(16% 0.015 260); /* Ligeramente más claro */
-  --color-base-300: oklch(22% 0.02 260);
-  --color-base-content: oklch(98% 0 0); /* Texto blanco en tema oscuro */
-
-  /* Colores de Marca IMAGO adaptados a oscuro */
-  --color-primary: oklch(0.9117 0.2416 129.64); /* Verde Lima IMAGO #ACFF11 */
-  --color-primary-content: oklch(
-    0.225 0.146 265.82
-  ); /* Texto azul sobre fondos verdes */
-
-  --color-secondary: oklch(0.225 0.146 265.82); /* Azul Oscuro IMAGO #03045e */
-  --color-secondary-content: oklch(
-    100% 0 0
-  ); /* Texto blanco sobre fondos azules */
-
-  --color-accent: oklch(35% 0.16 260);
-  --color-accent-content: oklch(100% 0 0);
-
-  --color-neutral: oklch(25% 0.04 260);
-  --color-neutral-content: oklch(94% 0.005 258);
-
-  /* Estados */
-  --color-info: oklch(72% 0.12 235);
-  --color-success: oklch(74% 0.13 155);
-  --color-warning: oklch(82% 0.14 85);
-  --color-error: oklch(68% 0.18 27);
+  /* Estados semanticos */
+  --color-info: oklch(58% 0.14 250);
+  --color-success: oklch(56% 0.14 152);
+  --color-warning: oklch(76% 0.15 80);
+  --color-error: oklch(53.94% 0.1958 23.70);
 
   --radius-selector: 0.5rem;
   --radius-field: 0.5rem;
@@ -127,31 +119,34 @@
 }
 
 /* ---------------------------------------------------------------------------
-   3) TIPOGRAFIA GLOBAL
-   ---------------------------------------------------------------------------
-   CAMBIAR LA TIPOGRAFIA DE TODA LA WEB = cambiar la linea `--font-sans`.
-   El body hereda de --font-sans automaticamente (preflight de Tailwind v4).
-   Los archivos de fuente se importan en src/layouts/BaseLayout.astro.
---------------------------------------------------------------------------- */
+   3) VARIABLES DE TIPOGRAFIA Y MOTION TOKENS (emilkowalski/skills@animate)
+   --------------------------------------------------------------------------- */
 @theme {
-  --font-sans:
-    "Inter Variable", ui-sans-serif, system-ui, sans-serif; /* cuerpo */
-  --font-display:
-    "Bricolage Grotesque Variable", var(--font-sans); /* titulos */
-  --font-mono:
-    "JetBrains Mono Variable", ui-monospace, monospace; /* etiquetas y datos */
+  --font-sans: "Metropolis", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-display: "Metropolis", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono Variable", ui-monospace, monospace;
 
-  --text-hero: clamp(2.75rem, 7vw, 5.5rem);
-  --tracking-tightest: -0.045em;
+  --text-hero: clamp(2.15rem, 5.5vw, 4.5rem);
+  --tracking-tightest: -0.03em;
+
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
 }
 
 /* ---------------------------------------------------------------------------
-   4) Base y utilidades propias
---------------------------------------------------------------------------- */
+   4) BASE Y UTILIDADES DE MARCA BAPOR
+   --------------------------------------------------------------------------- */
 @layer base {
   html {
     scroll-behavior: smooth;
+    color-scheme: light;
   }
+
+  body {
+    font-family: var(--font-sans);
+  }
+
   h1,
   h2,
   h3,
@@ -159,30 +154,54 @@
     font-family: var(--font-display);
     letter-spacing: var(--tracking-tightest);
   }
+
   :focus-visible {
     outline: 2px solid var(--color-primary);
     outline-offset: 3px;
   }
+
+  /* Retroalimentacion tactil en botones (160ms ease-out, solo transform/color) */
+  .btn {
+    transition:
+      transform 160ms var(--ease-out),
+      background-color 180ms ease,
+      border-color 180ms ease,
+      color 180ms ease;
+  }
+
+  .btn:active:not(:disabled) {
+    transform: scale(0.97);
+  }
 }
 
-/* Etiqueta pequena tipo "eyebrow" sobre los titulos de seccion */
+/* Etiqueta superior de seccion con estilo corporativo BAPOR */
 @utility eyebrow {
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
+  font-weight: 700;
   font-size: 0.72rem;
   letter-spacing: 0.18em;
   text-transform: uppercase;
-  color: color-mix(in oklch, var(--color-base-content) 55%, transparent);
+  color: var(--color-accent);
 }
 
-/* Trama diagonal: el elemento firma que separa las secciones */
-@utility rule-diagonal {
-  background-image: repeating-linear-gradient(
-    -45deg,
-    color-mix(in oklch, var(--color-base-content) 12%, transparent) 0 1px,
-    transparent 1px 7px
-  );
+/* Fondo sutil de ondas institucionales inspirado en la presentacion 2026 */
+@utility bapor-waves {
+  background-image:
+    radial-gradient(
+      900px 420px at 88% 12%,
+      color-mix(in oklch, var(--color-primary) 9%, transparent),
+      transparent 68%
+    ),
+    radial-gradient(
+      700px 360px at 10% 90%,
+      color-mix(in oklch, var(--color-accent) 6%, transparent),
+      transparent 70%
+    );
 }
 
+/* ---------------------------------------------------------------------------
+   5) SISTEMA DE ANIMACIONES PREMIUM (composite-only: transform & opacity)
+   --------------------------------------------------------------------------- */
 @keyframes shine {
   0% {
     background-position: 200% center;
@@ -192,13 +211,177 @@
   }
 }
 
+/* Entrada inicial del Hero (corre en compositor CSS sin bloquear carga) */
+@keyframes heroFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes heroMediaIn {
+  from {
+    opacity: 0;
+    transform: scale(0.97) translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes popoverIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes gentleFade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.hero-enter {
+  animation: heroFadeUp 460ms var(--ease-out) both;
+}
+
+.hero-enter-media {
+  animation: heroMediaIn 540ms var(--ease-out) 110ms both;
+}
+
+.hero-delay-1 { animation-delay: 55ms; }
+.hero-delay-2 { animation-delay: 110ms; }
+.hero-delay-3 { animation-delay: 165ms; }
+.hero-delay-4 { animation-delay: 220ms; }
+
+/* Menu movil: escala desde el disparador (transform-origin: top right) */
+details.dropdown[open] > .dropdown-content {
+  transform-origin: top right;
+  animation: popoverIn 180ms var(--ease-out) both;
+}
+
+/* Aparicion progresiva al hacer scroll (se activa una sola vez via IntersectionObserver) */
+.motion-ready [data-reveal] {
+  opacity: 0;
+  transform: translateY(14px);
+  transition:
+    opacity 460ms var(--ease-out),
+    transform 460ms var(--ease-out);
+}
+
+.motion-ready [data-reveal="scale"] {
+  opacity: 0;
+  transform: scale(0.97) translateY(10px);
+  transition:
+    opacity 480ms var(--ease-out),
+    transform 480ms var(--ease-out);
+}
+
+.motion-ready [data-reveal][data-visible="true"] {
+  opacity: 1;
+  transform: none;
+}
+
+/* Stagger no uniforme (40-190ms) para cuadrículas y listados */
+.motion-ready [data-reveal-delay="1"] { transition-delay: 45ms; }
+.motion-ready [data-reveal-delay="2"] { transition-delay: 85ms; }
+.motion-ready [data-reveal-delay="3"] { transition-delay: 120ms; }
+.motion-ready [data-reveal-delay="4"] { transition-delay: 150ms; }
+.motion-ready [data-reveal-delay="5"] { transition-delay: 175ms; }
+.motion-ready [data-reveal-delay="6"] { transition-delay: 195ms; }
+
+/* Microinteracciones de tarjetas y medios (explicitas, sin transition: all) */
+.motion-card {
+  transition:
+    transform 220ms var(--ease-out),
+    border-color 200ms ease;
+}
+
+.motion-media {
+  transition: transform 420ms var(--ease-out);
+}
+
+.motion-arrow {
+  transition: transform 180ms var(--ease-out);
+}
+
+/* Hover gated solo para dispositivos con puntero fino (evita falsos hover tactiles) */
+@media (hover: hover) and (pointer: fine) {
+  .motion-card:hover {
+    transform: translateY(-3px);
+    border-color: color-mix(in oklch, var(--color-primary) 42%, transparent);
+  }
+
+  .group:hover .motion-media {
+    transform: scale(1.03);
+  }
+
+  .group:hover .motion-arrow,
+  .motion-link:hover .motion-arrow {
+    transform: translateX(3px);
+  }
+
+  .nav-link {
+    position: relative;
+  }
+
+  .nav-link::after {
+    content: "";
+    position: absolute;
+    left: 0.75rem;
+    right: 0.75rem;
+    bottom: 0.25rem;
+    height: 1.5px;
+    border-radius: 999px;
+    background-color: var(--color-primary);
+    transform: scaleX(0);
+    transform-origin: left center;
+    transition: transform 200ms var(--ease-out);
+  }
+
+  .nav-link:hover::after {
+    transform: scaleX(1);
+  }
+}
+
+/* Respeto estricto a prefers-reduced-motion: transiciones suaves solo de opacidad */
 @media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
+  html {
     scroll-behavior: auto !important;
+  }
+
+  .hero-enter,
+  .hero-enter-media,
+  details.dropdown[open] > .dropdown-content {
+    animation: gentleFade 200ms ease both !important;
+    animation-delay: 0ms !important;
+  }
+
+  .motion-ready [data-reveal],
+  .motion-ready [data-reveal="scale"] {
+    transform: none !important;
+    transition: opacity 220ms ease !important;
+    transition-delay: 0ms !important;
+  }
+
+  .motion-card:hover,
+  .group:hover .motion-media,
+  .group:hover .motion-arrow,
+  .motion-link:hover .motion-arrow,
+  .btn:active:not(:disabled) {
+    transform: none !important;
   }
 }

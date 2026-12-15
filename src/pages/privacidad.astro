@@ -1,0 +1,103 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { getSite } from "../lib/content";
+
+const site = await getSite();
+---
+
+<BaseLayout
+  site={site.data}
+  title="Aviso de Privacidad | BAPOR Servicios Portátiles"
+  description="Consulta el Aviso de Privacidad de BAPOR Servicios Portátiles sobre el tratamiento y protección de datos personales."
+>
+  <section class="bapor-waves border-b border-base-300">
+    <div class="mx-auto max-w-4xl px-4 py-12 sm:px-6 sm:py-16">
+      <p class="hero-enter eyebrow mb-3">Documento legal</p>
+      <h1 class="hero-enter hero-delay-1 text-3xl font-extrabold tracking-tight sm:text-4xl">
+        Aviso de Privacidad
+      </h1>
+      <p class="hero-enter hero-delay-2 mt-3 text-sm text-base-content/70">
+        Última actualización: <strong class="font-semibold text-base-content">[FECHA DE ÚLTIMA ACTUALIZACIÓN]</strong>
+      </p>
+    </div>
+  </section>
+
+  <article class="mx-auto max-w-4xl space-y-8 px-4 py-12 text-sm leading-relaxed text-base-content/85 sm:px-6 sm:py-16 sm:text-[15px]">
+    <div class="rounded-box border border-primary/20 bg-base-200/70 p-5 text-xs leading-relaxed text-base-content/75 sm:text-sm">
+      <strong class="font-semibold text-primary">Nota para edición:</strong> Los campos señalados entre corchetes (por ejemplo, <code>[RAZÓN SOCIAL COMPLETA]</code>) son marcadores editables que deben completarse con los datos legales y fiscales definitivos antes de publicar en producción.
+    </div>
+
+    <section class="space-y-3" data-reveal>
+      <h2 class="text-xl font-bold text-base-content">1. Identidad y domicilio del responsable</h2>
+      <p>
+        <strong>[RAZÓN SOCIAL COMPLETA DE LA EMPRESA]</strong> (en lo sucesivo, “el Responsable”), que opera comercialmente bajo la marca <strong>BAPOR Servicios Portátiles</strong>, con domicilio fiscal en <strong>[DOMICILIO FISCAL COMPLETO]</strong> y RFC <strong>[RFC DE LA EMPRESA]</strong>, es responsable del tratamiento, uso y protección de los datos personales que nos proporcione a través del sitio web <strong>[SITIO WEB OFICIAL]</strong> y de nuestros canales de atención comercial.
+      </p>
+    </section>
+
+    <section class="space-y-3" data-reveal>
+      <h2 class="text-xl font-bold text-base-content">2. Datos personales que recabamos</h2>
+      <p>Para atender solicitudes de información, cotizaciones y coordinación operativa de nuestros servicios portátiles, podemos recabar las siguientes categorías de datos personales:</p>
+      <ul class="list-disc space-y-1.5 pl-5">
+        <li>Datos de identificación y contacto: nombre completo, empresa u organización, correo electrónico y número telefónico o WhatsApp.</li>
+        <li>Datos operativos del proyecto o evento: ubicación de entrega, tipo de servicio solicitado (sanitarios portátiles, remolques sanitarios VIP, lavamanos portátiles, oficinas móviles, holding tanks, instalaciones hidráulicas, desazolves o suministro de agua), cantidad de unidades y fechas requeridas.</li>
+        <li>Datos de facturación (únicamente en caso de formalizar una contratación): razón social, RFC, domicilio fiscal y correo para envío de comprobantes fiscales.</li>
+      </ul>
+      <p>El Responsable no recaba datos personales sensibles a través de los formularios de este sitio web.</p>
+    </section>
+
+    <section class="space-y-3" data-reveal>
+      <h2 class="text-xl font-bold text-base-content">3. Finalidades del tratamiento</h2>
+      <p><strong>Finalidades primarias</strong> (necesarias para la relación comercial o de atención):</p>
+      <ul class="list-disc space-y-1.5 pl-5">
+        <li>Atender dudas, solicitudes de cotización y requerimientos técnicos enviados por formulario, teléfono, correo o mensajería.</li>
+        <li>Preparar propuestas económicas y coordinar la logística de entrega, instalación, mantenimiento, desazolve y recolección de equipos.</li>
+        <li>Dar cumplimiento a obligaciones contractuales, administrativas y fiscales derivadas de la prestación de servicios.</li>
+      </ul>
+      <p><strong>Finalidades secundarias</strong> (opcionales):</p>
+      <ul class="list-disc space-y-1.5 pl-5">
+        <li>Dar seguimiento a la satisfacción del servicio y enviar información sobre actualizaciones del catálogo de servicios.</li>
+      </ul>
+      <p>
+        Si no desea que sus datos sean tratados para finalidades secundarias, puede manifestarlo en cualquier momento enviando un correo a <strong>[CORREO ELECTRÓNICO PARA DERECHOS ARCO Y PRIVACIDAD]</strong>.
+      </p>
+    </section>
+
+    <section class="space-y-3" data-reveal>
+      <h2 class="text-xl font-bold text-base-content">4. Transferencia de datos personales</h2>
+      <p>
+        Sus datos personales no serán vendidos ni cedidos a terceros con fines comerciales. Únicamente podrán ser compartidos cuando sea estrictamente necesario para el cumplimiento de obligaciones legales ante autoridades competentes o con proveedores tecnológicos indispensables para la operación del sitio web y la atención de solicitudes, bajo obligaciones de confidencialidad.
+      </p>
+    </section>
+
+    <section class="space-y-3" data-reveal>
+      <h2 class="text-xl font-bold text-base-content">5. Medios para ejercer los derechos ARCO y revocar el consentimiento</h2>
+      <p>
+        Usted tiene derecho a conocer qué datos personales conservamos, para qué los utilizamos y las condiciones de su uso (Acceso); solicitar su corrección en caso de estar desactualizados o inexactos (Rectificación); pedir su eliminación de nuestros registros cuando considere que no están siendo utilizados adecuadamente (Cancelación); así como oponerse a su uso para fines específicos (Oposición).
+      </p>
+      <p>
+        Para ejercer cualquiera de sus derechos ARCO o revocar su consentimiento, puede enviar una solicitud a <strong>[CORREO ELECTRÓNICO PARA DERECHOS ARCO Y PRIVACIDAD]</strong> o comunicarse al <strong>[TELÉFONO DE ATENCIÓN DE PRIVACIDAD]</strong> en un horario de <strong>[HORARIO DE ATENCIÓN]</strong>, adjuntando identificación oficial vigente y describiendo con claridad los datos respecto de los cuales busca ejercer el derecho. El plazo de respuesta será conforme a la legislación aplicable (<strong>[PLAZO DE RESPUESTA, P. EJ. 20 DÍAS HÁBILES]</strong>).
+      </p>
+    </section>
+
+    <section class="space-y-3" data-reveal>
+      <h2 class="text-xl font-bold text-base-content">6. Uso de tecnologías de rastreo</h2>
+      <p>
+        Este sitio puede utilizar cookies técnicas y recursos de terceros necesarios para su funcionamiento (como mapas embebidos). Puede consultar los detalles y opciones de desactivación en nuestra{" "}
+        <a href="/cookies" class="link link-hover font-semibold text-primary">Política de Cookies</a>.
+      </p>
+    </section>
+
+    <section class="space-y-3" data-reveal>
+      <h2 class="text-xl font-bold text-base-content">7. Modificaciones al Aviso de Privacidad</h2>
+      <p>
+        El Responsable se reserva el derecho de efectuar modificaciones o actualizaciones al presente Aviso de Privacidad para atender novedades legislativas, políticas internas o nuevos requerimientos operativos. Cualquier cambio estará disponible en esta misma dirección electrónica.
+      </p>
+    </section>
+
+    <div class="flex flex-wrap items-center gap-3 border-t border-base-300 pt-8">
+      <a href="/" class="btn btn-primary min-h-10 font-semibold sm:btn-sm">Volver al inicio</a>
+      <a href="/terminos" class="btn btn-ghost min-h-10 font-medium sm:btn-sm">Términos y condiciones</a>
+      <a href="/cookies" class="btn btn-ghost min-h-10 font-medium sm:btn-sm">Política de cookies</a>
+    </div>
+  </article>
+</BaseLayout>

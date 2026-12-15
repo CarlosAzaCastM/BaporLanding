@@ -44,9 +44,11 @@ export default function CountUp({ value, suffix = "", duration = 1200, className
     return () => observer.disconnect();
   }, [value, duration]);
 
+  const formatted = display >= 1000 ? display.toLocaleString("es-MX") : String(display);
+
   return (
     <span ref={ref} className={className}>
-      {display}
+      {formatted}
       {suffix}
     </span>
   );

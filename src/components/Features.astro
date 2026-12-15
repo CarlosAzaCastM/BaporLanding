@@ -7,30 +7,52 @@ interface Props {
   features: any;
 }
 const { features } = Astro.props;
+
+const values = ["Responsabilidad", "Tolerancia", "Compromiso", "Trabajo", "Humildad"];
 ---
 
-<section id="beneficios" class="scroll-mt-20 border-b border-base-300 bg-base-200/50" aria-labelledby="beneficios-title">
-  <div class="mx-auto max-w-6xl px-4 py-20">
-    <SectionHeader
-      id="beneficios-title"
-      eyebrow={features?.eyebrow}
-      title={features?.title}
-      subtitle={features?.subtitle}
-    />
+<section id="nosotros" class="scroll-mt-20 border-b border-base-300 bg-base-200/60" aria-labelledby="nosotros-title">
+  <div class="mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-16 lg:py-20">
+    <div data-reveal>
+      <SectionHeader
+        id="nosotros-title"
+        eyebrow={features?.eyebrow}
+        title={features?.title}
+        subtitle={features?.subtitle}
+      />
+    </div>
 
-    <ul class="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+    <ul class="mt-12 grid gap-5 md:grid-cols-2">
       {
-        (features?.items ?? []).map((item: any) => (
-          <li>
-            <SpotlightCard client:visible className="h-full">
-              <span class="mb-4 inline-grid size-10 place-items-center rounded-field bg-primary/10 text-primary">
-                <Icon name={item.icon } class="size-5" />
-              </span>
-              <h3 class="text-lg font-semibold">{item.title}</h3>
-              <p class="mt-2 text-sm opacity-70">{item.description}</p>
-            </SpotlightCard>
-          </li>
-        ))
+        (features?.items ?? []).map((item: any, idx: number) => {
+          const isValuesCard = item.title?.toLowerCase().includes("valor");
+          return (
+            <li data-reveal data-reveal-delay={String(Math.min(idx + 1, 6))}>
+              <SpotlightCard client:visible className="motion-card h-full">
+                <div class="flex items-start gap-4">
+                  <span class="inline-grid size-11 shrink-0 place-items-center rounded-field bg-primary/10 text-primary">
+                    <Icon name={item.icon || "lucide:shield-check"} class="size-5" />
+                  </span>
+                  <div class="min-w-0 flex-1">
+                    <h3 class="text-xl font-bold">{item.title}</h3>
+                    <p class="mt-2.5 text-sm leading-relaxed text-base-content/75 text-pretty">
+                      {item.description}
+                    </p>
+                    {isValuesCard && (
+                      <ul class="mt-4 flex flex-wrap gap-2" aria-label="Valores institucionales de BAPOR">
+                        {values.map((val) => (
+                          <li class="rounded-full border border-primary/25 bg-primary/8 px-3 py-1 text-xs font-semibold text-primary">
+                            {val}
+                          </li>
+                        ))}
+                      </ul>
+                    )}
+                  </div>
+                </div>
+              </SpotlightCard>
+            </li>
+          );
+        })
       }
     </ul>
   </div>

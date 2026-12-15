@@ -8,40 +8,61 @@ const { testimonios } = Astro.props;
 const items = testimonios?.items ?? [];
 ---
 
-<section id="testimonios" class="scroll-mt-20 border-b border-base-300 bg-base-200/50" aria-labelledby="testimonios-title">
-  <div class="mx-auto max-w-6xl px-4 py-20">
-    <SectionHeader
-      id="testimonios-title"
-      eyebrow={testimonios?.eyebrow}
-      title={testimonios?.title}
-      align="center"
-    />
+<section id="referencias" class="scroll-mt-20 border-b border-base-300 bg-base-200/60" aria-labelledby="referencias-title">
+  <div class="mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-16 lg:py-20">
+    <div data-reveal>
+      <SectionHeader
+        id="referencias-title"
+        eyebrow={testimonios?.eyebrow}
+        title={testimonios?.title}
+        subtitle={testimonios?.subtitle}
+        align="center"
+      />
+    </div>
 
-    <ul class="mt-12 grid gap-4 md:grid-cols-3">
+    <ul class="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
       {
-        items.map((item: any, i: number) => (
-          <li class="rounded-box border border-base-300 bg-base-100 p-6">
-            <figure class="flex h-full flex-col">
-              <blockquote class="flex-1 text-pretty">
-                <p class="text-[15px] leading-relaxed">&ldquo;{item.quote}&rdquo;</p>
-              </blockquote>
-              <figcaption class="mt-6 flex items-center gap-3 border-t border-base-300 pt-4">
-                {item.avatar && (
-                  <img
-                    src={item.avatar}
-                    alt=""
-                    loading="lazy"
-                    width={40}
-                    height={40}
-                    class="size-10 rounded-full object-cover"
-                  />
+        items.map((item: any, idx: number) => (
+          <li
+            data-reveal
+            data-reveal-delay={String(Math.min(idx + 1, 6))}
+            class="motion-card group rounded-box border border-base-300 bg-base-100 p-6 shadow-xs"
+          >
+            <article class="flex h-full flex-col justify-between gap-5">
+              <!-- Contenedor uniforme para el logotipo oficial de la empresa -->
+              <div class="flex h-16 items-center justify-between gap-3 border-b border-base-300/80 pb-4">
+                <div class="flex h-11 min-w-0 flex-1 items-center">
+                  {item.logo ? (
+                    <img
+                      src={item.logo}
+                      alt={`Logotipo oficial de ${item.author}`}
+                      loading="lazy"
+                      decoding="async"
+                      class="h-full w-full max-w-[165px] object-contain object-left"
+                    />
+                  ) : (
+                    <span class="font-display text-xl font-extrabold tracking-tight text-primary">
+                      {item.author}
+                    </span>
+                  )}
+                </div>
+
+                {item.role && (
+                  <span class="shrink-0 rounded-field border border-primary/20 bg-primary/10 px-3 py-1.5 font-display text-xs font-extrabold text-primary tabular-nums sm:text-sm">
+                    {item.role}
+                  </span>
                 )}
-                <span>
-                  <span class="block text-sm font-semibold">{item.author}</span>
-                  <span class="block text-xs opacity-60">{item.role}</span>
-                </span>
-              </figcaption>
-            </figure>
+              </div>
+
+              <div>
+                <h3 class="text-base font-bold tracking-tight text-base-content">
+                  {item.author}
+                </h3>
+                <p class="mt-1.5 text-sm leading-relaxed text-base-content/75">
+                  {item.quote}
+                </p>
+              </div>
+            </article>
           </li>
         ))
       }

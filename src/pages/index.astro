@@ -1,9 +1,6 @@
 ---
 /**
- * Pagina principal.
- * Todo el contenido se pide una sola vez aqui y baja como props a las secciones.
- * `getX()` intenta Tina primero y cae a los archivos locales si el cliente
- * generado todavia no existe (ver src/lib/content.ts).
+ * Pagina principal de BAPOR Servicios Portatiles.
  */
 import BaseLayout from "../layouts/BaseLayout.astro";
 import Hero from "../components/Hero.astro";
@@ -26,11 +23,12 @@ const [site, servicios, testimonios, contacto] = await Promise.all([
   site={site.data}
   title={site.data?.seo?.title}
   description={site.data?.seo?.description}
+  keywords={site.data?.seo?.keywords}
   image={site.data?.seo?.ogImage}
 >
   <Hero hero={site.data?.hero} />
   <Features features={site.data?.features} />
-  <Servicios items={servicios.data} />
+  <Servicios items={servicios.data} whatsapp={contacto.data?.whatsapp} />
   <Testimonios testimonios={testimonios.data} />
   <Contacto contacto={contacto.data} />
 </BaseLayout>
