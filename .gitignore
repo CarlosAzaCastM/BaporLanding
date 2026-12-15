@@ -1,0 +1,14 @@
+node_modules/
+dist/
+.astro/
+.env
+.DS_Store
+
+# Generado por Tina en cada build:
+tina/__generated__/
+!tina/__generated__/_graphql.json
+!tina/__generated__/_lookup.json
+!tina/__generated__/_schema.json
+
+# IMPORTANTE: tina-lock.json SÍ debe commitearse.
+# IMPORTANTE: public/admin/ suele estar ignorado por defecto -> usar `git add -f public/admin`

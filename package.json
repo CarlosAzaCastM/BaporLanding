@@ -1,0 +1,36 @@
+{
+  "name": "astro-landing-tina",
+  "type": "module",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "tinacms dev -c \"astro dev\"",
+    "build": "cross-env NODE_OPTIONS=--max-old-space-size=4096 tinacms build && astro build",
+    "preview": "astro preview",
+    "astro": "astro"
+  },
+  "dependencies": {
+    "@astrojs/react": "^6.0.2",
+    "@astrojs/sitemap": "^3.7.3",
+    "@fontsource-variable/bricolage-grotesque": "^5.3.0",
+    "@fontsource-variable/inter": "^5.3.0",
+    "@fontsource-variable/jetbrains-mono": "^5.3.0",
+    "@iconify-json/lucide": "^1.2.121",
+    "astro": "^7.1.6",
+    "astro-icon": "^1.1.5",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "tinacms": "^3.11.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.3.0",
+    "@tinacms/astro": "^0.6.1",
+    "@tinacms/cli": "^2.5.0",
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "cross-env": "^10.1.0",
+    "daisyui": "^5.7.0",
+    "tailwindcss": "^4.3.0",
+    "typescript": "^5.9.0"
+  }
+}

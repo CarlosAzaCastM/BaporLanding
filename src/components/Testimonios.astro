@@ -1,0 +1,50 @@
+---
+import SectionHeader from "./SectionHeader.astro";
+
+interface Props {
+  testimonios: any;
+}
+const { testimonios } = Astro.props;
+const items = testimonios?.items ?? [];
+---
+
+<section id="testimonios" class="scroll-mt-20 border-b border-base-300 bg-base-200/50" aria-labelledby="testimonios-title">
+  <div class="mx-auto max-w-6xl px-4 py-20">
+    <SectionHeader
+      id="testimonios-title"
+      eyebrow={testimonios?.eyebrow}
+      title={testimonios?.title}
+      align="center"
+    />
+
+    <ul class="mt-12 grid gap-4 md:grid-cols-3">
+      {
+        items.map((item: any, i: number) => (
+          <li class="rounded-box border border-base-300 bg-base-100 p-6">
+            <figure class="flex h-full flex-col">
+              <blockquote class="flex-1 text-pretty">
+                <p class="text-[15px] leading-relaxed">&ldquo;{item.quote}&rdquo;</p>
+              </blockquote>
+              <figcaption class="mt-6 flex items-center gap-3 border-t border-base-300 pt-4">
+                {item.avatar && (
+                  <img
+                    src={item.avatar}
+                    alt=""
+                    loading="lazy"
+                    width={40}
+                    height={40}
+                    class="size-10 rounded-full object-cover"
+                  />
+                )}
+                <span>
+                  <span class="block text-sm font-semibold">{item.author}</span>
+                  <span class="block text-xs opacity-60">{item.role}</span>
+                </span>
+              </figcaption>
+            </figure>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>

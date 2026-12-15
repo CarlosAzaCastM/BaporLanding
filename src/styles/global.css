@@ -1,0 +1,204 @@
+/* ============================================================================
+   global.css  —  Tailwind CSS v4 + daisyUI 5
+   Toda la configuracion vive aqui (en v4 ya NO existe tailwind.config.mjs).
+   ========================================================================= */
+
+@import "tailwindcss";
+
+/* ---------------------------------------------------------------------------
+   1) TEMAS  (los 5 que aparecen en el selector del navbar)
+   ---------------------------------------------------------------------------
+   `--default`     = tema inicial si no hay nada en localStorage
+   `--prefersdark` = tema que se usa si el SO esta en modo oscuro
+
+   PARA CAMBIAR LOS 5 TEMAS: edita esta lista y el array de src/config/themes.ts.
+   Temas de daisyUI 5: light, dark, cupcake, bumblebee, emerald, corporate,
+   synthwave, retro, cyberpunk, valentine, halloween, garden, forest, aqua, lofi,
+   pastel, fantasy, wireframe, black, luxury, dracula, cmyk, autumn, business,
+   acid, lemonade, night, coffee, winter, dim, nord, sunset, caramellatte, abyss, silk.
+--------------------------------------------------------------------------- */
+@plugin "daisyui" {
+  themes:
+    imago --default,
+    imago-dark --prefersdark,
+    corporate,
+    luxury,
+    emerald;
+}
+
+/* ---------------------------------------------------------------------------
+   2) TEMA CORPORATIVO PROPIO  <- aqui metes los colores de tu marca
+   ---------------------------------------------------------------------------
+   Duplica este bloque, cambia `name`, agregalo a la lista de arriba y a
+   src/config/themes.ts. Los colores van en oklch() (daisyUI 5 lo exige);
+   convierte tu HEX en https://oklch.com.
+--------------------------------------------------------------------------- */
+/* ---------------------------------------------------------------------------
+   2) TEMA CORPORATIVO: IMAGO
+   --------------------------------------------------------------------------- */
+@plugin "daisyui/theme" {
+  name: "imago";
+
+  prefersdark: false;
+  color-scheme: light;
+
+  /* Fondo principal en blanco/gris clarito */
+  --color-base-100: oklch(98% 0 0); /* Blanco puro */
+  --color-base-200: oklch(96% 0.005 250); /* Gris muy claro para alternar */
+  --color-base-300: oklch(90% 0.01 250); /* Bordes y separadores */
+  --color-base-content: oklch(
+    0.225 0.146 265.82
+  ); /* Texto general: Azul Oscuro IMAGO */
+
+  /* Colores de Marca IMAGO */
+  --color-primary: oklch(0.9117 0.2416 129.64); /* Verde Lima IMAGO #ACFF11 */
+  --color-primary-content: oklch(
+    0.225 0.146 265.82
+  ); /* Texto azul sobre fondos verdes */
+
+  --color-secondary: oklch(0.225 0.146 265.82); /* Azul Oscuro IMAGO #03045e */
+  --color-secondary-content: oklch(
+    100% 0 0
+  ); /* Texto blanco sobre fondos azules */
+
+  --color-accent: oklch(35% 0.16 260);
+  --color-accent-content: oklch(100% 0 0);
+
+  --color-neutral: oklch(
+    0.225 0.146 265.82
+  ); /* Tono neutral basado en el azul oscuro */
+  --color-neutral-content: oklch(100% 0 0);
+
+  /* Estados */
+  --color-info: oklch(68% 0.13 235);
+  --color-success: oklch(70% 0.14 155);
+  --color-warning: oklch(80% 0.15 85);
+  --color-error: oklch(62% 0.2 27);
+
+  --radius-selector: 0.5rem;
+  --radius-field: 0.5rem;
+  --radius-box: 1rem;
+  --border: 1px;
+  --depth: 0;
+  --noise: 0;
+}
+
+@plugin "daisyui/theme" {
+  name: "imago-dark";
+  default: true;
+  prefersdark: true;
+  color-scheme: dark;
+
+  /* Fondo principal oscuro */
+  --color-base-100: oklch(12% 0.01 260); /* Negro / Gris muy oscuro */
+  --color-base-200: oklch(16% 0.015 260); /* Ligeramente más claro */
+  --color-base-300: oklch(22% 0.02 260);
+  --color-base-content: oklch(98% 0 0); /* Texto blanco en tema oscuro */
+
+  /* Colores de Marca IMAGO adaptados a oscuro */
+  --color-primary: oklch(0.9117 0.2416 129.64); /* Verde Lima IMAGO #ACFF11 */
+  --color-primary-content: oklch(
+    0.225 0.146 265.82
+  ); /* Texto azul sobre fondos verdes */
+
+  --color-secondary: oklch(0.225 0.146 265.82); /* Azul Oscuro IMAGO #03045e */
+  --color-secondary-content: oklch(
+    100% 0 0
+  ); /* Texto blanco sobre fondos azules */
+
+  --color-accent: oklch(35% 0.16 260);
+  --color-accent-content: oklch(100% 0 0);
+
+  --color-neutral: oklch(25% 0.04 260);
+  --color-neutral-content: oklch(94% 0.005 258);
+
+  /* Estados */
+  --color-info: oklch(72% 0.12 235);
+  --color-success: oklch(74% 0.13 155);
+  --color-warning: oklch(82% 0.14 85);
+  --color-error: oklch(68% 0.18 27);
+
+  --radius-selector: 0.5rem;
+  --radius-field: 0.5rem;
+  --radius-box: 1rem;
+  --border: 1px;
+  --depth: 0;
+  --noise: 0;
+}
+
+/* ---------------------------------------------------------------------------
+   3) TIPOGRAFIA GLOBAL
+   ---------------------------------------------------------------------------
+   CAMBIAR LA TIPOGRAFIA DE TODA LA WEB = cambiar la linea `--font-sans`.
+   El body hereda de --font-sans automaticamente (preflight de Tailwind v4).
+   Los archivos de fuente se importan en src/layouts/BaseLayout.astro.
+--------------------------------------------------------------------------- */
+@theme {
+  --font-sans:
+    "Inter Variable", ui-sans-serif, system-ui, sans-serif; /* cuerpo */
+  --font-display:
+    "Bricolage Grotesque Variable", var(--font-sans); /* titulos */
+  --font-mono:
+    "JetBrains Mono Variable", ui-monospace, monospace; /* etiquetas y datos */
+
+  --text-hero: clamp(2.75rem, 7vw, 5.5rem);
+  --tracking-tightest: -0.045em;
+}
+
+/* ---------------------------------------------------------------------------
+   4) Base y utilidades propias
+--------------------------------------------------------------------------- */
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  h1,
+  h2,
+  h3,
+  .font-display {
+    font-family: var(--font-display);
+    letter-spacing: var(--tracking-tightest);
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 3px;
+  }
+}
+
+/* Etiqueta pequena tipo "eyebrow" sobre los titulos de seccion */
+@utility eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: color-mix(in oklch, var(--color-base-content) 55%, transparent);
+}
+
+/* Trama diagonal: el elemento firma que separa las secciones */
+@utility rule-diagonal {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    color-mix(in oklch, var(--color-base-content) 12%, transparent) 0 1px,
+    transparent 1px 7px
+  );
+}
+
+@keyframes shine {
+  0% {
+    background-position: 200% center;
+  }
+  100% {
+    background-position: -200% center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

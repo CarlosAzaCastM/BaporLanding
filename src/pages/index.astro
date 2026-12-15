@@ -1,0 +1,36 @@
+---
+/**
+ * Pagina principal.
+ * Todo el contenido se pide una sola vez aqui y baja como props a las secciones.
+ * `getX()` intenta Tina primero y cae a los archivos locales si el cliente
+ * generado todavia no existe (ver src/lib/content.ts).
+ */
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Hero from "../components/Hero.astro";
+import Features from "../components/Features.astro";
+import Servicios from "../components/Servicios.astro";
+import Testimonios from "../components/Testimonios.astro";
+import Contacto from "../components/Contacto.astro";
+
+import { getSite, getServicios, getTestimonios, getContacto } from "../lib/content";
+
+const [site, servicios, testimonios, contacto] = await Promise.all([
+  getSite(),
+  getServicios(),
+  getTestimonios(),
+  getContacto(),
+]);
+---
+
+<BaseLayout
+  site={site.data}
+  title={site.data?.seo?.title}
+  description={site.data?.seo?.description}
+  image={site.data?.seo?.ogImage}
+>
+  <Hero hero={site.data?.hero} />
+  <Features features={site.data?.features} />
+  <Servicios items={servicios.data} />
+  <Testimonios testimonios={testimonios.data} />
+  <Contacto contacto={contacto.data} />
+</BaseLayout>

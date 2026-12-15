@@ -1,0 +1,19 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { getSite } from "../lib/content";
+
+const site = await getSite();
+---
+
+<BaseLayout site={site.data} title="Pagina no encontrada" description="La direccion que abriste no existe.">
+  <section class="mx-auto grid min-h-[60vh] max-w-2xl place-items-center px-4 text-center">
+    <div>
+      <p class="eyebrow mb-4">Error 404</p>
+      <h1 class="text-4xl font-semibold sm:text-5xl">Esta pagina no existe</h1>
+      <p class="mt-4 opacity-70">
+        Revisa la direccion o vuelve al inicio para seguir navegando.
+      </p>
+      <a href="/" class="btn btn-primary mt-8">Volver al inicio</a>
+    </div>
+  </section>
+</BaseLayout>

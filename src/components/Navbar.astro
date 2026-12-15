@@ -1,0 +1,60 @@
+---
+import ThemeSwitcher from "./ThemeSwitcher.astro";
+
+interface Props {
+  site: any;
+}
+const { site } = Astro.props;
+const nav = site?.nav ?? [];
+---
+
+<header class="sticky top-0 z-40 border-b border-base-300 bg-base-100/85 backdrop-blur">
+  <div class="mx-auto flex h-16 max-w-6xl items-center gap-4 px-4">
+    <a href="/" class="flex items-center justify-center gap-2" aria-label={`Inicio — ${site?.brand?.name}`}>
+      <img src={site.brand.logo} alt="logo" width={40}
+            height={40}
+            fetchpriority="high"
+            decoding="async">
+      <span class="font-display text-lg font-semibold tracking-tight">{site?.brand?.name}</span>
+    </a>
+
+    <nav aria-label="Navegacion principal" class="ml-auto hidden md:block">
+      <ul class="flex items-center gap-1">
+        {
+          nav.map((item: any) => (
+            <li>
+              <a class="btn btn-ghost btn-sm font-normal" href={item.href}>
+                {item.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+
+    <div class="ml-auto flex items-center gap-2 md:ml-0">
+      <ThemeSwitcher />
+
+      <a href={site?.cta?.href ?? "#contacto"} class="btn btn-primary btn-sm hidden sm:inline-flex">
+        {site?.cta?.label ?? "Contactar"}
+      </a>
+
+      <!-- Menu movil: <details> nativo, cero JavaScript -->
+      <details class="dropdown dropdown-end md:hidden">
+        <summary class="btn btn-ghost btn-sm" aria-label="Abrir menu">
+          <svg xmlns="http://www.w3.org/2000/svg" class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M4 6h16M4 12h16M4 18h16" stroke-linecap="round" />
+          </svg>
+        </summary>
+        <ul class="dropdown-content menu z-50 mt-2 w-52 rounded-box border border-base-300 bg-base-100 p-2 shadow-lg">
+          {nav.map((item: any) => <li><a href={item.href}>{item.label}</a></li>)}
+          <li>
+            <a href={site?.cta?.href ?? "#contacto"} class="font-semibold text-primary">
+              {site?.cta?.label ?? "Contactar"}
+            </a>
+          </li>
+        </ul>
+      </details>
+    </div>
+  </div>
+</header>

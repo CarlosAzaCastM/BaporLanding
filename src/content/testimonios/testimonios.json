@@ -1,0 +1,24 @@
+{
+  "eyebrow": "Quien ya lo usa",
+  "title": "Resultados que hablan",
+  "items": [
+    {
+      "quote": "Pasamos de depender de recomendaciones a recibir prospectos calificados cada semana. Hoy nuestro equipo comercial trabaja con oportunidades reales.",
+      "author": "Claudia Gutierrez",
+      "role": "Directora Comercial, Grupo Nova",
+      "avatar": "/images/avatar-3.webp"
+    },
+    {
+      "quote": "Renovaron nuestra identidad y la comunicación de la marca. Ahora nuestros clientes entienden claramente lo que ofrecemos.",
+      "author": "Mariana López",
+      "role": "CEO, Innovatec",
+      "avatar": "/images/avatar-2.webp"
+    },
+    {
+      "quote": "Las campañas digitales comenzaron a generar resultados desde el primer mes. Pudimos medir cada peso invertido y optimizar nuestro presupuesto.",
+      "author": "Carlos Castañeda",
+      "role": "Gerente de Marketing, Alimentos Selectos",
+      "avatar": "/images/avatar-1.webp"
+    }
+  ]
+}

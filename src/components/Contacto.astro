@@ -1,0 +1,115 @@
+---
+import SectionHeader from "./SectionHeader.astro";
+
+interface Props {
+  contacto: any;
+}
+const { contacto } = Astro.props;
+const form = contacto?.form ?? {};
+
+// Datos estructurados del negocio: le dan a Google el telefono, la direccion y el horario (para SEO).
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "LocalBusiness",
+  name: contacto?.title,
+  email: contacto?.email,
+  telephone: contacto?.phone,
+  address: { "@type": "PostalAddress", streetAddress: contacto?.address },
+  openingHours: (contacto?.schedule ?? []).map((s: any) => `${s.days} ${s.hours}`),
+};
+---
+
+<section id="contacto" class="scroll-mt-20" aria-labelledby="contacto-title">
+  <div class="mx-auto grid max-w-6xl gap-12 px-4 py-20 lg:grid-cols-[.9fr_1.1fr]">
+    
+    <!-- Columna Izquierda: Info de contacto y Mapa -->
+    <div class="flex flex-col">
+      <SectionHeader
+        id="contacto-title"
+        eyebrow={contacto?.eyebrow}
+        title={contacto?.title}
+        subtitle={contacto?.subtitle}
+      />
+
+      <address class="mt-10 not-italic">
+        <dl class="space-y-5 text-sm">
+          <div>
+            <dt class="eyebrow mb-1">Correo</dt>
+            <dd><a class="link link-hover font-medium" href={`mailto:${contacto?.email}`}>{contacto?.email}</a></dd>
+          </div>
+
+          <div>
+            <dt class="eyebrow mb-1">Teléfono</dt>
+            <dd class="flex flex-wrap items-center gap-3">
+              <a class="link link-hover font-medium" href={`tel:${(contacto?.phone ?? "").replace(/\s/g, "")}`}>
+                {contacto?.phone}
+              </a>
+              {contacto?.whatsapp && (
+                <a
+                  class="badge badge-success badge-sm"
+                  href={`https://wa.me/${contacto.whatsapp}`}
+                  rel="noopener noreferrer"
+                  target="_blank"
+                >
+                  WhatsApp
+                </a>
+              )}
+            </dd>
+          </div>
+        </dl>
+      </address>
+
+      <!-- Contenedor del Mapa de Google -->
+      {contacto?.mapsUrl && (
+        <div class="mt-8 h-64 w-full overflow-hidden rounded-box border border-base-300 sm:h-72">
+          <iframe
+            src={contacto.mapsUrl}
+            width="100%"
+            height="100%"
+            style="border:0;"
+            allowfullscreen=""
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            title="Mapa de ubicación"
+          ></iframe>
+        </div>
+      )}
+    </div>
+
+    <!-- Columna Derecha: Formulario -->
+    <div class="self-center rounded-box border border-base-300 bg-base-200/60 p-6 sm:p-8">
+      <form method="POST" action={form.action} class="space-y-4">
+        <div class="grid gap-4 sm:grid-cols-2">
+          <div class="form-control">
+            <label class="label pb-1" for="nombre">
+              <span class="label-text">{form.nameLabel ?? "Nombre"}</span>
+            </label>
+            <input id="nombre" name="nombre" type="text" required autocomplete="name" class="input input-bordered w-full" />
+          </div>
+
+          <div class="form-control">
+            <label class="label pb-1" for="correo">
+              <span class="label-text">{form.emailLabel ?? "Correo"}</span>
+            </label>
+            <input id="correo" name="correo" type="email" required autocomplete="email" class="input input-bordered w-full" />
+          </div>
+        </div>
+
+        <div class="form-control">
+          <label class="label pb-1" for="mensaje">
+            <span class="label-text">{form.messageLabel ?? "Mensaje"}</span>
+          </label>
+          <textarea id="mensaje" name="mensaje" rows="5" required class="textarea textarea-bordered w-full"></textarea>
+        </div>
+
+        <button type="submit" class="btn btn-primary w-full sm:w-auto">
+          {form.submitLabel ?? "Enviar mensaje"}
+        </button>
+
+        {form.privacyNote && <p class="text-xs opacity-60">{form.privacyNote}</p>}
+      </form>
+    </div>
+  </div>
+</section>
+
+<script type="application/ld+json" set:html={JSON.stringify(jsonLd)} is:inline />

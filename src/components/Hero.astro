@@ -1,0 +1,72 @@
+---
+import ShinyText from "./react/ShinyText";
+import CountUp from "./react/CountUp";
+
+interface Props {
+  hero: any;
+}
+const { hero } = Astro.props;
+---
+
+<section class="relative overflow-hidden border-b border-base-300" aria-labelledby="hero-title">
+  <!-- Trama diagonal de fondo: el detalle visual firma de la plantilla -->
+  <div class="rule-diagonal pointer-events-none absolute inset-0 opacity-40" aria-hidden="true"></div>
+
+  <div class="relative mx-auto grid max-w-6xl items-center gap-12 px-4 py-20 lg:grid-cols-[1.05fr_.95fr] lg:py-28">
+    <div>
+      {hero?.eyebrow && <p class="eyebrow mb-5">{hero.eyebrow}</p>}
+
+      <h1 id="hero-title" class="text-[length:var(--text-hero)] leading-[0.95] font-semibold text-balance">
+        {hero?.titleLead}{" "}
+        <ShinyText client:load text={hero?.titleHighlight ?? ""} />
+      </h1>
+ 
+      {hero?.subtitle && (
+        <p class="mt-6 max-w-xl text-lg opacity-70 text-pretty">{hero.subtitle}</p>
+      )}
+
+      <div class="mt-9 flex flex-wrap gap-3">
+        <a href={hero?.primaryHref ?? "#contacto"} class="btn btn-primary">
+          {hero?.primaryLabel ?? "Empezar"}
+        </a>
+        <a href={hero?.secondaryHref ?? "#servicios"} class="btn btn-ghost">
+          {hero?.secondaryLabel ?? "Conocer mas"}
+        </a>
+      </div>
+
+      {!!hero?.stats?.length && (
+        <dl class="mt-14 grid grid-cols-3 gap-6 border-t border-base-300 pt-8">
+          {hero.stats.map((stat: any) => (
+            <div>
+              <dt class="sr-only">{stat.label}</dt>
+              <dd class="font-display text-3xl font-semibold tabular-nums">
+                <CountUp client:visible value={stat.value ?? 0} suffix={stat.suffix ?? ""} />
+              </dd>
+              <p class="mt-1 text-xs opacity-60">{stat.label}</p>
+            </div>
+          ))}
+        </dl>
+      )}
+    </div>
+
+    <div class="relative">
+      <div class="overflow-hidden rounded-box border border-base-300 bg-base-200 shadow-xl">
+        {hero?.image ? (
+          <img
+            src={hero.image}
+            alt="Vista del panel principal de la plataforma"
+            width={1200}
+            height={900}
+            fetchpriority="high"
+            decoding="async"
+            class="aspect-4/3 w-full object-cover"
+          />
+        ) : (
+          <div class="grid aspect-4/3 place-items-center text-sm opacity-50">
+            Sube una imagen desde /admin
+          </div>
+        )}
+      </div>
+    </div>
+  </div>
+</section>

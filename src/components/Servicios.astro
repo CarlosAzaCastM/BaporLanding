@@ -1,0 +1,30 @@
+---
+/**
+ * Apartado dinamico conectado a TinaCMS.
+ * Se renderiza en el servidor como HTML plano (0 KB de JS para el visitante).
+ * Al guardar desde /admin, Tina escribe el archivo y el dev server recarga.
+ */
+import SectionHeader from "./SectionHeader.astro";
+import ServiciosGrid from "./react/ServiciosGrid";
+import type { Servicio } from "../lib/content";
+
+interface Props {
+  items: Servicio[];
+}
+const { items } = Astro.props;
+---
+
+<section id="servicios" class="scroll-mt-20 border-b border-base-300" aria-labelledby="servicios-title">
+  <div class="mx-auto max-w-6xl px-4 py-20">
+    <SectionHeader
+      id="servicios-title"
+      eyebrow="Que hacemos"
+      title="Servicios"
+      subtitle=""
+    /> 
+
+    <div class="mt-12" >
+      <ServiciosGrid items={items}  />
+    </div>
+  </div>
+</section>

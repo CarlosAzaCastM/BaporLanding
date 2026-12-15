@@ -1,0 +1,28 @@
+{
+  "eyebrow": "Hablemos",
+  "title": "Impulsemos tu negocio",
+  "subtitle": "Respondemos el mismo dia habil. Si prefieres, agenda directo por telefono.",
+  "email": "imago@imago.com",
+  "phone": "+52 449 123 4567",
+  "whatsapp": "5214491234567",
+  "address": "Av. Aguascalientes Sur 1200, Col. Jardines, 20280 Aguascalientes, Ags.",
+  "mapsUrl": "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3701.4452990744403!2d-102.3049858!3d21.917426199999998!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8429ef01e9b0b73f%3A0xdac82c9b823d8d71!2sSierra%20Morena%20514%2C%20Bosques%20del%20Prado%20Nte.%2C%2020127%20Aguascalientes%2C%20Ags.!5e0!3m2!1ses-419!2smx!4v1785864289305!5m2!1ses-419!2smx",
+  "schedule": [
+    {
+      "days": "Lunes a viernes",
+      "hours": "9:00 - 18:00"
+    },
+    {
+      "days": "Sabado",
+      "hours": "9:00 - 13:00"
+    }
+  ],
+  "form": {
+    "action": "https://formspree.io/f/tu-endpoint",
+    "nameLabel": "Nombre",
+    "emailLabel": "Correo de trabajo",
+    "messageLabel": "Que quieres resolver",
+    "submitLabel": "Enviar mensaje",
+    "privacyNote": "Usamos tus datos solo para responderte. Puedes pedir su baja cuando quieras."
+  }
+}
