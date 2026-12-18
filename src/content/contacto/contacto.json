@@ -10,7 +10,20 @@
   "secondaryWhatsapp": "5214492564891",
   "address": "Carretera Aguascalientes–San Luis Potosí Km 3.5, Norias del Paso Hondo, C.P. 20384, Aguascalientes, Ags.",
   "mapsUrl": "https://maps.google.com/maps?q=Carretera+Aguascalientes+San+Luis+Potosi+Km+3.5,+Norias+del+Paso+Hondo,+20384+Aguascalientes&t=&z=14&ie=UTF8&iwloc=&output=embed",
-  "schedule": [],
+  "schedule": [
+    {
+      "days": "Lunes a viernes",
+      "hours": "8:00 a.m. a 6:00 p.m."
+    },
+    {
+      "days": "Sábados",
+      "hours": "8:00 a.m. a 1:00 p.m."
+    },
+    {
+      "days": "Domingos",
+      "hours": "Cerrado"
+    }
+  ],
   "form": {
     "action": "mailto:bapor_sa@hotmail.com",
     "nameLabel": "Nombre o empresa",
